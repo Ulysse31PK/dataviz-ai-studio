@@ -59,6 +59,10 @@ export const envSchema = z.object({
     }),
   SEED_ADMIN_NAME: z.string().default('Super Admin'),
 
+  ANTHROPIC_API_KEY: z.string().min(1).optional(),
+  ANTHROPIC_MODEL: z.string().default('claude-sonnet-4-6'),
+  ANTHROPIC_MAX_TOKENS: z.coerce.number().default(4096),
+
   FRONTEND_URL: z.string().url().default('http://localhost:3000'),
   HEALTH_TOKEN: z.string().min(1).optional(),
 

@@ -104,6 +104,14 @@ export class AppConfigService {
     return this.configService.get('HEALTH_TOKEN');
   }
 
+  get anthropic() {
+    return {
+      apiKey: this.configService.get('ANTHROPIC_API_KEY') ?? '',
+      model: this.configService.get('ANTHROPIC_MODEL'),
+      maxTokens: this.configService.get('ANTHROPIC_MAX_TOKENS'),
+    };
+  }
+
   get frontendUrl(): string {
     return this.configService.get('FRONTEND_URL');
   }

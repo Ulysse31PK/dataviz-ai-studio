@@ -963,55 +963,49 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 3.1 Setup
 
-- [ ] Installer `@anthropic-ai/sdk`
-- [ ] Ajouter variables d'env : `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `ANTHROPIC_MAX_TOKENS`
-- [ ] Valider ces env vars dans `config/env.validation.ts` (Zod)
-- [ ] Créer `src/modules/ai-agent/ai-agent.module.ts`
-- [ ] Créer `claude.client.ts` wrapper du SDK (injectable)
+- [ ] Installer `@anthropic-ai/sdk` — à faire via `pnpm add @anthropic-ai/sdk`
+- [x] Ajouter variables d'env : `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `ANTHROPIC_MAX_TOKENS`
+- [x] Valider ces env vars dans `config/schemas/env.schema.ts` (Zod)
+- [x] Créer `src/modules/ai-agent/ai-agent.module.ts`
+- [x] Créer `claude.client.ts` wrapper du SDK (injectable)
 
 ### 3.2 Modèles DB
 
-- [ ] Ajouter `Conversation`, `Message`, enum `MessageRole` au schema + migration
+- [x] Ajouter `Conversation`, `Message`, enum `MessageRole` au schema + migration (inclus init_tenant)
 - [ ] Seed : 1 conversation de test
 
 ### 3.3 Tools
 
-- [ ] Créer `tools/tool.types.ts` avec interface `ClaudeTool` et `ToolContext`
-- [ ] Créer `tools/tool.registry.ts`
-- [ ] Implémenter `search-product.tool.ts` (fuzzy search)
-- [ ] Implémenter `search-customer.tool.ts`
-- [ ] Implémenter `create-transaction.tool.ts`
-- [ ] Implémenter `query-transactions.tool.ts`
-- [ ] Implémenter `get-analytics.tool.ts`
-- [ ] Implémenter `generate-report.tool.ts`
-- [ ] Chaque tool a son fichier `.spec.ts` avec tests unitaires
+- [x] Créer `tools/tool.types.ts` avec interface `ClaudeTool` et `ToolContext`
+- [x] Créer `tools/tool.registry.ts`
+- [x] Implémenter `search-product.tool.ts` (fuzzy search)
+- [x] Implémenter `search-customer.tool.ts`
+- [x] Implémenter `create-transaction.tool.ts`
+- [x] Implémenter `query-transactions.tool.ts`
+- [x] Implémenter `get-analytics.tool.ts`
+- [x] Implémenter `generate-report.tool.ts`
+- [x] `search-product.tool.spec.ts` — tests unitaires (autres à compléter)
 
 ### 3.4 System prompt
 
-- [ ] Créer `prompts/system-prompt.builder.ts`
-- [ ] Créer `prompts/industry/fishery.md` (prompt spécialisé poissonnerie)
-- [ ] Créer `prompts/industry/pharmacy.md`
-- [ ] Créer `prompts/industry/restaurant.md`
-- [ ] Créer `prompts/industry/retail.md`
-- [ ] Créer `prompts/industry/default.md`
+- [x] Créer `prompts/system-prompt.builder.ts`
+- [x] Créer `prompts/industry/fishery.md`
+- [x] Créer `prompts/industry/pharmacy.md`
+- [x] Créer `prompts/industry/restaurant.md`
+- [x] Créer `prompts/industry/retail.md`
+- [x] Créer `prompts/industry/default.md`
 
 ### 3.5 Service & Controller
 
-- [ ] Créer `ai-agent.service.ts` avec `sendMessage()` qui :
-  - charge la conversation + historique
-  - build system prompt
-  - appelle Claude avec tools
-  - exécute tools en boucle tant que `stop_reason === 'tool_use'`
-  - persiste tous les messages (user, assistant, tool_use, tool_result)
-  - incrémente `UsageRecord`
-- [ ] Créer `ai-agent.controller.ts` avec les 5 endpoints (voir §6.2)
-- [ ] Implémenter streaming SSE avec `@Sse()` de NestJS
-- [ ] DTOs Zod
+- [x] Créer `ai-agent.service.ts` avec `sendMessage()` (agentic loop, persist messages, track usage)
+- [x] Créer `ai-agent.controller.ts` avec les 5 endpoints
+- [x] Implémenter streaming SSE avec `@Sse()` de NestJS
+- [x] DTOs Zod (`SendMessageDto`, `CreateConversationDto`)
 
 ### 3.6 Garde-fous
 
-- [ ] Créer `guards/usage-limit.guard.ts` qui vérifie le quota messages du plan
-- [ ] Layer 0 regex prompt injection dans `ai-agent.service.ts`
+- [x] Créer `guards/usage-limit.guard.ts` qui vérifie le quota messages du plan
+- [x] Layer 0 regex prompt injection dans `ai-agent.service.ts`
 - [ ] Test E2E : prompt malicieux qui essaie d'accéder à un autre tenant → bloqué
 
 ### 3.7 Checkpoint Phase 3
@@ -1021,7 +1015,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [ ] Scénario E2E : "Quel est mon CA du mois ?" → appel `get-analytics` → réponse correcte
 - [ ] `UsageRecord` incrémenté correctement
 - [ ] Tests + check + build → verts
-- [ ] Commit + push
+- [x] Commit + push
 
 ---
 
