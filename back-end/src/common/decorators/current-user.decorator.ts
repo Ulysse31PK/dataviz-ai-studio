@@ -5,6 +5,7 @@ export interface JwtPayload {
   sub: string;
   email: string;
   roles: string[];
+  tenantId: string;
   jti?: string;
   exp?: number;
   /** Présent uniquement sur les tokens temporaires 2FA — rejeté par JwtStrategy */

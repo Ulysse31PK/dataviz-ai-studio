@@ -148,15 +148,23 @@ export class AuthService {
       return { requiresTwoFactor: true, twoFactorToken };
     }
 
-    const tokens = await this.generateTokens({ sub: user.id, email: user.email, roles });
+    const tokens = await this.generateTokens({
+      sub: user.id,
+      email: user.email,
+      roles,
+      tenantId: user.tenantId ?? '',
+    });
     await this.updateRefreshTokenHash(user.id, tokens.refreshToken);
     return tokens;
   }
 
   async loginWith2FA(twoFactorToken: string, code: string): Promise<TokenResponse> {
     const { userId, email } = await this.twoFactor.validatePendingToken(twoFactorToken, code);
-    const roles = await this.getUserRoleNames(userId);
-    const tokens = await this.generateTokens({ sub: userId, email, roles });
+    const [roles, tenantId] = await Promise.all([
+      this.getUserRoleNames(userId),
+      this.getUserTenantId(userId),
+    ]);
+    const tokens = await this.generateTokens({ sub: userId, email, roles, tenantId });
     await this.updateRefreshTokenHash(userId, tokens.refreshToken);
     return tokens;
   }
@@ -229,7 +237,12 @@ export class AuthService {
 
     // Pre-compute outside the transaction — bcrypt is CPU-intensive
     const roles = await this.getUserRoleNames(payload.sub);
-    const tokens = await this.generateTokens({ sub: payload.sub, email: payload.email, roles });
+    const tokens = await this.generateTokens({
+      sub: payload.sub,
+      email: payload.email,
+      roles,
+      tenantId: payload.tenantId,
+    });
     const newHash = await bcrypt.hash(tokens.refreshToken, BCRYPT_SALT_ROUNDS);
 
     // Atomic: read current hash, verify, and rotate in one transaction
@@ -344,6 +357,14 @@ export class AuthService {
       select: { role: { select: { name: true } } },
     });
     return userRoles.map((ur) => ur.role.name);
+  }
+
+  private async getUserTenantId(userId: string): Promise<string> {
+    const user = await this.prisma.client.user.findUnique({
+      where: { id: userId },
+      select: { tenantId: true },
+    });
+    return user?.tenantId ?? '';
   }
 
   private async generateTokens(payload: JwtPayload): Promise<TokenResponse> {

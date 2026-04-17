@@ -845,12 +845,12 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ## Phase 0 — Préparation
 
-- [ ] Lire intégralement ce fichier + le `CLAUDE.md` du boilerplate
-- [ ] Lire `back-end/CLAUDE.md` et `front-end/CLAUDE.md` s'ils existent
+- [x] Lire intégralement ce fichier + le `CLAUDE.md` du boilerplate
+- [x] Lire `back-end/CLAUDE.md` et `front-end/CLAUDE.md` s'ils existent
 - [ ] Vérifier que le boilerplate tourne en local : `docker compose up -d` + `pnpm start:dev` (back) + `pnpm dev` (front)
 - [ ] Vérifier que Swagger répond sur `http://localhost:4000/api/docs`
 - [ ] Vérifier que l'auth fonctionne : register + login + récupération profil
-- [ ] Créer une branche `feat/dataviz-init` et y travailler
+- [x] Créer une branche `feat/dataviz-init` et y travailler
 
 ---
 
@@ -858,38 +858,38 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 1.1 Prisma schema
 
-- [ ] Ajouter l'enum `Industry` dans `schema.prisma`
-- [ ] Ajouter le modèle `Tenant`
-- [ ] Modifier le modèle `User` : ajouter `tenantId` (nullable d'abord), relation `tenant`, `@@unique([tenantId, email])`, index
-- [ ] Créer une migration `init_tenant` : `pnpm db:migrate dev --name init_tenant`
-- [ ] Créer un seed `default_tenant` dans `prisma/seed.ts` : 1 tenant "default" pour backfill
-- [ ] Script de backfill : `UPDATE "User" SET "tenantId" = '<default>' WHERE "tenantId" IS NULL`
-- [ ] Passer `tenantId` en `NOT NULL` (nouvelle migration)
+- [x] Ajouter l'enum `Industry` dans `schema.prisma`
+- [x] Ajouter le modèle `Tenant`
+- [x] Modifier le modèle `User` : ajouter `tenantId` (nullable d'abord), relation `tenant`, index
+- [x] Créer une migration `init_tenant` : migration SQL créée dans `prisma/migrations/20260417000000_init_tenant/`
+- [x] Créer un seed `default_tenant` dans `src/database/seed/tenant.seed.ts` : 1 tenant "default" pour backfill
+- [x] Script de backfill : `backfillUserTenants()` dans le seed — met à jour les users sans tenantId
+- [ ] Passer `tenantId` en `NOT NULL` (nouvelle migration — à faire après backfill)
 - [ ] Lancer `pnpm db:generate` et vérifier que le type `User` contient bien `tenantId`
 
 ### 1.2 AsyncLocalStorage + Middleware
 
-- [ ] Créer `src/common/context/tenant.context.ts` avec `AsyncLocalStorage`
-- [ ] Créer `src/common/middleware/tenant-context.middleware.ts` qui lit `tenantId` du JWT et le push dans l'ALS
-- [ ] Étendre `PrismaService` avec le `$use` middleware qui injecte `tenantId` sur les modèles scopés
-- [ ] Ajouter `tenantId` au `JwtPayload` et à la génération du JWT dans `AuthService`
-- [ ] Modifier le `CurrentUser` decorator pour exposer `tenantId`
+- [x] Créer `src/common/context/tenant.context.ts` avec `AsyncLocalStorage`
+- [x] Créer `src/common/middleware/tenant-context.middleware.ts` qui lit `tenantId` du JWT et le push dans l'ALS
+- [x] Étendre `PrismaService` avec le middleware `$extends` qui injecte `tenantId` sur les modèles scopés
+- [x] Ajouter `tenantId` au `JwtPayload` et à la génération du JWT dans `AuthService`
+- [x] Modifier le `CurrentUser` decorator pour exposer `tenantId`
 - [ ] Tests unitaires : le middleware Prisma filtre bien par `tenantId`
 - [ ] Tests E2E : user tenant A ne voit pas les users tenant B
 
 ### 1.3 TenantsModule
 
-- [ ] Créer `src/modules/tenants/tenants.module.ts`
-- [ ] Créer `tenants.service.ts` avec `create`, `findById`, `findBySlug`, `updateBranding`, `list`
-- [ ] Créer `tenants.controller.ts` avec les 4 endpoints (voir §5.1)
-- [ ] Créer les DTOs Zod (`CreateTenantDto`, `UpdateTenantBrandingDto`)
+- [x] Créer `src/modules/tenants/tenants.module.ts`
+- [x] Créer `tenants.service.ts` avec `create`, `findById`, `findBySlug`, `updateBranding`, `list`
+- [x] Créer `tenants.controller.ts` avec les 4 endpoints (voir §5.1)
+- [x] Créer les DTOs Zod (`CreateTenantDto`, `UpdateTenantBrandingDto`)
 - [ ] Ajouter les abilities CASL : `manage Tenant` pour `super_admin`, `update own Tenant` pour `admin`
 - [ ] Tests unitaires du service
 - [ ] Tests E2E : création tenant + admin, isolation entre tenants
 
 ### 1.4 Seed enrichi
 
-- [ ] Enrichir `prisma/seed.ts` : créer tenant "maison-poisson" (industry FISHERY) + 1 admin + subscription TRIAL
+- [x] Enrichir seed : créer tenant "maison-poisson" (industry FISHERY) + 1 admin + subscription TRIAL — `src/database/seed/tenant.seed.ts`
 - [ ] Lancer `pnpm db:seed` et vérifier le résultat dans Prisma Studio
 
 ---

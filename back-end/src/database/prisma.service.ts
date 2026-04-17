@@ -1,9 +1,18 @@
 import { auditExtension } from '@common/prisma-extensions/audit.extension';
 import { softDeleteExtension } from '@common/prisma-extensions/soft-delete.extension';
+import { tenantContext } from '@common/context/tenant.context';
 import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaClient } from '@prism';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { Pool } from 'pg';
+
+const TENANT_SCOPED_MODELS = new Set([
+  'Product',
+  'Customer',
+  'Transaction',
+  'Conversation',
+  'GoogleSheetsConfig',
+]);
 
 function createAdapter() {
   const connectionString = process.env.DATABASE_URL;
@@ -17,7 +26,42 @@ function createAdapter() {
 function createExtendedClient() {
   const adapter = createAdapter();
   const base = new PrismaClient({ adapter });
-  return base.$extends(softDeleteExtension).$extends(auditExtension);
+  return base
+    .$extends(softDeleteExtension)
+    .$extends(auditExtension)
+    .$extends({
+      query: {
+        $allModels: {
+          async $allOperations({ model, operation, args, query }) {
+            const store = tenantContext.getStore();
+            const tenantId = store?.tenantId;
+
+            if (tenantId && model && TENANT_SCOPED_MODELS.has(model)) {
+              const readOps = ['findMany', 'findFirst', 'count', 'aggregate', 'groupBy'];
+              const writeOps = ['updateMany', 'deleteMany'];
+
+              if (readOps.includes(operation)) {
+                (args as Record<string, unknown>).where = {
+                  ...((args as Record<string, unknown>).where as object),
+                  tenantId,
+                };
+              } else if (operation === 'create') {
+                (args as Record<string, unknown>).data = {
+                  ...((args as Record<string, unknown>).data as object),
+                  tenantId,
+                };
+              } else if (writeOps.includes(operation)) {
+                (args as Record<string, unknown>).where = {
+                  ...((args as Record<string, unknown>).where as object),
+                  tenantId,
+                };
+              }
+            }
+            return query(args);
+          },
+        },
+      },
+    });
 }
 
 type ExtendedPrismaClient = ReturnType<typeof createExtendedClient>;

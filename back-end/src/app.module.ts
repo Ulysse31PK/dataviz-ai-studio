@@ -6,6 +6,7 @@ import { RolesGuard } from '@common/guards/roles.guard';
 import { LoggingInterceptor } from '@common/interceptors/logging.interceptor';
 import { TransformResponseInterceptor } from '@common/interceptors/transform-response.interceptor';
 import { CorrelationIdMiddleware } from '@common/middleware/correlation-id.middleware';
+import { TenantContextMiddleware } from '@common/middleware/tenant-context.middleware';
 import { AppConfigModule } from '@config/config.module';
 import { AppConfigService } from '@config/config.service';
 import { PrismaModule } from '@database/prisma.module';
@@ -18,6 +19,7 @@ import { MailModule } from '@modules/mail/mail.module';
 import { QueueModule } from '@modules/queue/queue.module';
 import { RolesModule } from '@modules/roles/roles.module';
 import { StorageModule } from '@modules/storage/storage.module';
+import { TenantsModule } from '@modules/tenants/tenants.module';
 import { UsersModule } from '@modules/users/users.module';
 import { ThrottlerStorageRedisService } from '@nest-lab/throttler-storage-redis';
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
@@ -67,6 +69,7 @@ import { ZodValidationPipe } from 'nestjs-zod';
     StorageModule,
     GatewayModule,
     HealthModule,
+    TenantsModule,
   ],
   providers: [
     { provide: APP_PIPE, useClass: ZodValidationPipe },
@@ -82,5 +85,7 @@ import { ZodValidationPipe } from 'nestjs-zod';
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer.apply(CorrelationIdMiddleware).forRoutes('*path');
+    // TenantContextMiddleware must run after JWT auth (req.user is populated)
+    consumer.apply(TenantContextMiddleware).forRoutes('*path');
   }
 }
