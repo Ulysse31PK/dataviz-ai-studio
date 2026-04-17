@@ -1,6 +1,7 @@
 export const QUEUE_NAMES = {
   MAIL: 'mail',
   DEFAULT: 'default',
+  REPORTS: 'reports',
 } as const;
 
 export const QUEUE_CONFIG = {

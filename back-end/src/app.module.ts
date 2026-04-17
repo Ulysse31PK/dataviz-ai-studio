@@ -19,7 +19,12 @@ import { MailModule } from '@modules/mail/mail.module';
 import { QueueModule } from '@modules/queue/queue.module';
 import { RolesModule } from '@modules/roles/roles.module';
 import { StorageModule } from '@modules/storage/storage.module';
+import { AnalyticsModule } from '@modules/analytics/analytics.module';
+import { CustomersModule } from '@modules/customers/customers.module';
+import { ProductsModule } from '@modules/products/products.module';
+import { ReportsModule } from '@modules/reports/reports.module';
 import { TenantsModule } from '@modules/tenants/tenants.module';
+import { TransactionsModule } from '@modules/transactions/transactions.module';
 import { UsersModule } from '@modules/users/users.module';
 import { ThrottlerStorageRedisService } from '@nest-lab/throttler-storage-redis';
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
@@ -70,6 +75,11 @@ import { ZodValidationPipe } from 'nestjs-zod';
     GatewayModule,
     HealthModule,
     TenantsModule,
+    ProductsModule,
+    CustomersModule,
+    TransactionsModule,
+    AnalyticsModule,
+    ReportsModule,
   ],
   providers: [
     { provide: APP_PIPE, useClass: ZodValidationPipe },

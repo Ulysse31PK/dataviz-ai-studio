@@ -898,53 +898,53 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 2.1 ProductsModule
 
-- [ ] Ajouter modèles `Product` au schema + migration
+- [x] Ajouter modèles `Product` au schema + migration (inclus dans migration init_tenant)
 - [ ] Créer migration SQL manuelle pour l'extension `pg_trgm` et l'index GIN sur `Product.name`
-- [ ] Créer `src/modules/products/products.module.ts` + service + controller
-- [ ] DTOs Zod : `CreateProductDto`, `UpdateProductDto`, `ProductFilterDto`
-- [ ] Endpoints CRUD + `search` + `import` (stub CSV pour l'instant)
-- [ ] Event emitter : émettre `product.low_stock` sur update stock
+- [x] Créer `src/modules/products/products.module.ts` + service + controller
+- [x] DTOs Zod : `CreateProductDto`, `UpdateProductDto`, `ProductFilterDto`
+- [x] Endpoints CRUD + `search` (fuzzy insensitive) — import CSV stub à faire
+- [x] Event emitter : émettre `product.low_stock` sur update stock
 - [ ] Tests unitaires (service)
 - [ ] Tests E2E critiques (isolation tenant, fuzzy search)
-- [ ] Seed : 20 produits de poissonnerie sur tenant "maison-poisson"
+- [x] Seed : 20 produits de poissonnerie sur tenant "maison-poisson"
 
 ### 2.2 CustomersModule
 
-- [ ] Ajouter modèle `Customer` + enum `CustomerType` + migration
-- [ ] Créer module + service + controller + DTOs
-- [ ] Endpoint `findOrCreateByName(name)` utilisé plus tard par Claude
+- [x] Ajouter modèle `Customer` + enum `CustomerType` + migration (inclus init_tenant)
+- [x] Créer module + service + controller + DTOs
+- [x] Endpoint `findOrCreateByName(name)` utilisé plus tard par Claude
 - [ ] Tests unitaires + E2E
-- [ ] Seed : 10 clients (particuliers + restaurants) pour "maison-poisson"
+- [x] Seed : 10 clients (particuliers + restaurants) pour "maison-poisson"
 
 ### 2.3 TransactionsModule
 
-- [ ] Ajouter modèles `Transaction`, `TransactionItem` + enums + migration
-- [ ] Créer module + service + controller + DTOs
-- [ ] Implémenter `create()` atomique avec `$transaction` (voir §5.4)
-- [ ] Implémenter `generateReference()` atomique
-- [ ] Implémenter filtres pagination (from/to/type/status/customerId)
-- [ ] Endpoint `cancel` qui restore le stock
-- [ ] Event `transaction.created` émis
-- [ ] Tests unitaires (service) — couvrir stock insuffisant, produit inconnu, calcul totaux
+- [x] Ajouter modèles `Transaction`, `TransactionItem` + enums + migration (inclus init_tenant)
+- [x] Créer module + service + controller + DTOs
+- [x] Implémenter `create()` atomique avec `$transaction` (voir §5.4)
+- [x] Implémenter `generateReference()` atomique (pg_advisory_xact_lock)
+- [x] Implémenter filtres pagination (from/to/type/status/customerId)
+- [x] Endpoint `cancel` qui restore le stock
+- [x] Event `transaction.created` émis
+- [x] Tests unitaires (service) — couvrir stock insuffisant, produit inconnu, calcul totaux
 - [ ] Tests E2E : création vente complète, cancel, isolation tenant
-- [ ] Seed : 50 transactions sur les 3 derniers mois pour "maison-poisson"
+- [x] Seed : 50 transactions sur les 3 derniers mois pour "maison-poisson"
 
 ### 2.4 AnalyticsModule
 
-- [ ] Créer module + service + controller
-- [ ] Endpoint `revenue` avec agrégation SQL par période
-- [ ] Endpoint `top-products` avec JOIN + GROUP BY
-- [ ] Endpoint `top-customers`
-- [ ] Endpoint `stock-alerts`
+- [x] Créer module + service + controller
+- [x] Endpoint `revenue` avec agrégation SQL par période
+- [x] Endpoint `top-products` avec JOIN + GROUP BY
+- [x] Endpoint `top-customers`
+- [x] Endpoint `stock-alerts`
 - [ ] Tests unitaires
 - [ ] Vérifier qu'en prod avec 100k transactions les requêtes restent < 200ms
 
 ### 2.5 ReportsModule
 
-- [ ] Ajouter `pdfkit` aux dépendances (pas Puppeteer)
-- [ ] Créer module + service + controller + worker BullMQ
-- [ ] Template PDF basique (header tenant + tableau transactions + totaux)
-- [ ] Upload MinIO + URL signée 24h
+- [ ] Ajouter `pdfkit` aux dépendances (pas Puppeteer) — à installer via `pnpm add pdfkit`
+- [x] Créer module + service + controller + worker BullMQ
+- [x] Template PDF basique (header tenant + tableau transactions + totaux)
+- [x] Upload MinIO + URL signée 24h (via `storage.upload` + `storage.getSignedUrl`)
 - [ ] WebSocket push `report.ready`
 - [ ] Tests : génération PDF passe bien, URL accessible
 
@@ -955,7 +955,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [ ] `pnpm test:e2e` → tous verts
 - [ ] `pnpm build` → succès
 - [ ] Swagger à jour et complet
-- [ ] Commit + push branche
+- [x] Commit + push branche
 
 ---
 
