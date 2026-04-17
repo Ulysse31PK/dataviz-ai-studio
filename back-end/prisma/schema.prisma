@@ -1,0 +1,94 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/database/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── RBAC dynamique ────────────────────────────────────────────────────────────
+
+model Role {
+  id            String        @id @default(uuid())
+  name          String        @unique    // slug: "super_admin", "admin", "user"
+  label         String                   // Affichage : "Super Admin"
+  description   String?
+  isSystem      Boolean       @default(false)  // rôles système non supprimables
+  createdBy     String?
+  updatedBy     String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  userRoles     UserRole[]
+  roleAbilities RoleAbility[]
+
+  @@index([name])
+  @@index([isSystem])
+}
+
+model Ability {
+  id          String        @id @default(uuid())
+  name        String        @unique    // ex: "read:User", "manage:all", "read:User:self"
+  action      String                   // "create" | "read" | "update" | "delete" | "manage"
+  subject     String                   // "User" | "Role" | "Ability" | "all"
+  fields      String[]                 // [] = tous les champs
+  conditions  Json?                    // { id: "$user.sub" } — résolu à runtime
+  description String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  roleAbilities RoleAbility[]
+
+  @@index([action, subject])
+}
+
+model RoleAbility {
+  roleId    String
+  abilityId String
+
+  role    Role    @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  ability Ability @relation(fields: [abilityId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, abilityId])
+}
+
+model UserRole {
+  userId String
+  roleId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Restrict)
+
+  @@id([userId, roleId])
+}
+
+// ─── Utilisateur ───────────────────────────────────────────────────────────────
+
+model User {
+  id                   String       @id @default(uuid())
+  email                String       @unique
+  password             String
+  name                 String
+  avatar               String?
+  refreshTokenHash     String?
+  resetTokenHash       String?
+  resetTokenExpiresAt  DateTime?
+  loginAttempts        Int          @default(0)
+  lockedUntil          DateTime?
+  lastLoginAt          DateTime?
+  deletedAt            DateTime?
+  twoFactorSecret      String?
+  twoFactorEnabled     Boolean      @default(false)
+  twoFactorBackupCodes String[]
+  createdBy            String?
+  updatedBy            String?
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  userRoles UserRole[]
+
+  @@index([deletedAt])
+  @@index([createdAt])
+}

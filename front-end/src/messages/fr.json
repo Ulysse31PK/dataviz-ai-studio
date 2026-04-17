@@ -1,0 +1,48 @@
+{
+  "auth": {
+    "login": "Se connecter",
+    "logout": "Déconnexion",
+    "email": "Adresse email",
+    "password": "Mot de passe",
+    "loginError": "Email ou mot de passe incorrect",
+    "sessionExpired": "Votre session a expiré, veuillez vous reconnecter"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "delete": "Supprimer",
+    "search": "Rechercher",
+    "noResults": "Aucun résultat",
+    "rowsPerPage": "Lignes par page",
+    "page": "Page",
+    "of": "sur",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "columns": "Colonnes",
+    "filter": "Filtrer"
+  },
+  "navigation": {
+    "dashboard": "Tableau de bord",
+    "settings": "Paramètres",
+    "profile": "Profil"
+  },
+  "errors": {
+    "notFound": "Page introuvable",
+    "notFoundDescription": "La page que vous recherchez n'existe pas.",
+    "unauthorized": "Accès non autorisé",
+    "unauthorizedDescription": "Vous n'avez pas les permissions nécessaires.",
+    "serverError": "Erreur serveur",
+    "serverErrorDescription": "Une erreur inattendue s'est produite.",
+    "backToHome": "Retour à l'accueil"
+  },
+  "dashboard": {
+    "welcome": "Bonjour, {name} !",
+    "adminSection": "Section administrateur",
+    "adminDescription": "Ce contenu n'est visible que par les administrateurs.",
+    "demoTable": "Tableau de démonstration",
+    "demoDescription": "50 lignes mockées avec virtualisation automatique"
+  }
+}

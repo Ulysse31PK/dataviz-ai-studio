@@ -1,0 +1,48 @@
+{
+  "auth": {
+    "login": "Sign in",
+    "logout": "Sign out",
+    "email": "Email address",
+    "password": "Password",
+    "loginError": "Invalid email or password",
+    "sessionExpired": "Your session has expired, please sign in again"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "search": "Search",
+    "noResults": "No results",
+    "rowsPerPage": "Rows per page",
+    "page": "Page",
+    "of": "of",
+    "previous": "Previous",
+    "next": "Next",
+    "columns": "Columns",
+    "filter": "Filter"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "profile": "Profile"
+  },
+  "errors": {
+    "notFound": "Page not found",
+    "notFoundDescription": "The page you are looking for does not exist.",
+    "unauthorized": "Unauthorized",
+    "unauthorizedDescription": "You do not have permission to access this page.",
+    "serverError": "Server error",
+    "serverErrorDescription": "An unexpected error occurred.",
+    "backToHome": "Back to home"
+  },
+  "dashboard": {
+    "welcome": "Hello, {name}!",
+    "adminSection": "Admin section",
+    "adminDescription": "This content is only visible to administrators.",
+    "demoTable": "Demo table",
+    "demoDescription": "50 mocked rows with automatic virtualization"
+  }
+}

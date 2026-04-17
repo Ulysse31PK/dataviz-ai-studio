@@ -1,0 +1,21 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "testRegex": ".e2e-spec.ts$",
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "setupFiles": ["<rootDir>/setup-env.ts"],
+  "transformIgnorePatterns": ["node_modules/(?!.*(@scure|@noble|@otplib|otplib|uuid))"],
+  "moduleNameMapper": {
+    "^@common/(.*)$": "<rootDir>/../src/common/$1",
+    "^@modules/(.*)$": "<rootDir>/../src/modules/$1",
+    "^@config/(.*)$": "<rootDir>/../src/config/$1",
+    "^@database/(.*)$": "<rootDir>/../src/database/$1",
+    "^@logger/(.*)$": "<rootDir>/../src/logger/$1",
+    "^@cache/(.*)$": "<rootDir>/../src/cache/$1",
+    "^@prism$": "<rootDir>/../src/database/generated/prisma/client",
+    "^@prism/(.*)$": "<rootDir>/../src/database/generated/prisma/$1"
+  }
+}
