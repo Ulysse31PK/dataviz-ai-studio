@@ -875,7 +875,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Ajouter `tenantId` au `JwtPayload` et à la génération du JWT dans `AuthService`
 - [x] Modifier le `CurrentUser` decorator pour exposer `tenantId`
 - [x] Tests unitaires : le middleware Prisma filtre bien par `tenantId`
-- [ ] Tests E2E : user tenant A ne voit pas les users tenant B
+- [x] Tests E2E : user tenant A ne voit pas les users tenant B
 
 ### 1.3 TenantsModule
 
@@ -885,7 +885,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Créer les DTOs Zod (`CreateTenantDto`, `UpdateTenantBrandingDto`)
 - [x] Ajouter les abilities CASL : `manage:Tenant`, `read:Tenant:own`, `update:Tenant:own` dans le seed — `admin` reçoit les deux dernières, `super_admin` via `manage:all`
 - [x] Tests unitaires du service
-- [ ] Tests E2E : création tenant + admin, isolation entre tenants
+- [x] Tests E2E : création tenant + admin, isolation entre tenants
 
 ### 1.4 Seed enrichi
 
