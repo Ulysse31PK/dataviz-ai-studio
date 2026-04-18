@@ -941,7 +941,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 2.5 ReportsModule
 
-- [ ] Ajouter `pdfkit` aux dépendances (pas Puppeteer) — à installer via `pnpm add pdfkit`
+- [x] Ajouter `pdfkit` aux dépendances (pas Puppeteer) — ajouté à `package.json` (pnpm install requis)
 - [x] Créer module + service + controller + worker BullMQ
 - [x] Template PDF basique (header tenant + tableau transactions + totaux)
 - [x] Upload MinIO + URL signée 24h (via `storage.upload` + `storage.getSignedUrl`)
@@ -963,7 +963,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 3.1 Setup
 
-- [ ] Installer `@anthropic-ai/sdk` — à faire via `pnpm add @anthropic-ai/sdk`
+- [x] Installer `@anthropic-ai/sdk` — ajouté à `package.json` (pnpm install requis)
 - [x] Ajouter variables d'env : `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `ANTHROPIC_MAX_TOKENS`
 - [x] Valider ces env vars dans `config/schemas/env.schema.ts` (Zod)
 - [x] Créer `src/modules/ai-agent/ai-agent.module.ts`
@@ -1140,7 +1140,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 6.2 SheetsSyncModule
 
-- [ ] Installer `googleapis` — `pnpm add googleapis` (dynamic import, optionnel au build)
+- [x] Installer `googleapis` — ajouté à `package.json` (pnpm install requis)
 - [ ] Ajouter env : `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`
 - [x] Créer module + service (`src/modules/sheets-sync/`)
 - [x] Endpoint `GET /api/v1/sheets/config`
