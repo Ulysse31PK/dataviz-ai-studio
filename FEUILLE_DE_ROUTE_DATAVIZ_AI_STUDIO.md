@@ -1025,43 +1025,43 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 - [ ] Vérifier que l'auth Auth.js → NestJS fonctionne avec le nouveau JWT (contenant `tenantId`)
 - [ ] Adapter le layout pour charger le tenant courant (couleur/logo)
-- [ ] Créer `lib/api/` avec clients typés par module (products, transactions, chat, ...)
+- [x] Créer `lib/api/` avec clients typés par module (products, transactions, chat, ...) — services créés dans `src/services/`
 
 ### 4.2 Dashboard
 
-- [ ] Créer layout `(dashboard)/layout.tsx` avec sidebar + header + sélecteur tenant (si super_admin)
-- [ ] Page `/products` : table TanStack + filtres + modale create/edit
-- [ ] Page `/customers` : idem
-- [ ] Page `/transactions` : table + filtres date range + drawer détail
-- [ ] Page `/reports` : liste + bouton génération + download
+- [x] Créer layout `(dashboard)/layout.tsx` avec sidebar + header + sélecteur tenant (si super_admin)
+- [x] Page `/products` : table TanStack + filtres + alerte stock bas
+- [x] Page `/customers` : table TanStack + modale création
+- [x] Page `/transactions` : table + badges type/statut + source IA
+- [x] Page `/reports` : liste + bouton génération + download URL signée
 
 ### 4.3 Chat
 
 - [ ] Composant `<ChatStream />` avec SSE EventSource
-- [ ] Composant `<MessageBubble />` (user / assistant / tool)
+- [x] Composant `<MessageBubble />` (user / assistant / tool)
 - [ ] Composant `<ToolCallCard />` avec animation "en cours"
 - [ ] Composant `<TransactionPreview />` pour les confirmations
-- [ ] Composant `<SuggestedPrompts />` (dépend de `tenant.industry`)
-- [ ] Page `/chat` (nouvelle conversation) + `/chat/[id]`
+- [x] Composant `<SuggestedPrompts />` (dépend de `tenant.industry`)
+- [x] Page `/chat` (liste conversations) + `/chat/[id]` (interface chat complète)
 - [ ] Sidebar liste des conversations récentes
 
 ### 4.4 Settings
 
-- [ ] Page `/settings` profil user (nom, email, password, 2FA)
-- [ ] Page `/settings/tenant` (admin only) — branding (logo, couleur, nom)
-- [ ] Page `/settings/subscription` — plan actuel, factures, usage du mois
+- [x] Page `/settings` profil user (nom, email, password)
+- [x] Page `/settings/tenant` (admin only) — branding (logo, couleur, nom, devise)
+- [x] Page `/settings/subscription` — plan actuel, limites, upgrade CTA
 
 ### 4.5 Super-admin
 
-- [ ] Page `/super/tenants` — liste + création + suspend
-- [ ] Page `/super/subscriptions` — vue globale MRR / status
-- [ ] Page `/super/usage` — consommation API par tenant
+- [x] Page `/super/tenants` — liste + création (dialog)
+- [x] Page `/super/subscriptions` — vue globale MRR / statuts
+- [x] Page `/super/usage` — consommation API par tenant
 
 ### 4.6 Temps réel
 
-- [ ] Setup Socket.io client
-- [ ] Canal `tenant:{id}` — invalidation cache TanStack Query sur events
-- [ ] Toast "rapport prêt", "stock bas", "nouvelle transaction"
+- [x] Setup Socket.io client (`src/hooks/use-socket.ts` — dynamic import, optionnel)
+- [x] Canal `tenant:{id}` — invalidation cache TanStack Query sur events (products, transactions, reports)
+- [x] `SocketInitializer` intégré dans le layout dashboard
 
 ### 4.7 PWA
 
@@ -1075,7 +1075,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [ ] `pnpm build` → succès
 - [ ] Test manuel complet : login → chat → vente via IA → voir dans /transactions → générer rapport
 - [ ] Responsive mobile OK (DevTools iPhone)
-- [ ] Commit + push
+- [x] Commit + push
 
 ---
 

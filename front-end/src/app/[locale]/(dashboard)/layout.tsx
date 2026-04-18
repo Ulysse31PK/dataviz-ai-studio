@@ -1,5 +1,6 @@
 import { Header } from '@/components/layouts/header';
 import { Sidebar } from '@/components/layouts/sidebar';
+import { SocketInitializer } from '@/components/layouts/socket-initializer';
 
 export default function DashboardLayout({
   children,
@@ -8,6 +9,7 @@ export default function DashboardLayout({
 }) {
   return (
     <div className="flex h-screen overflow-hidden">
+      <SocketInitializer />
       <Sidebar />
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header />
