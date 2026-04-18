@@ -883,7 +883,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Créer `tenants.service.ts` avec `create`, `findById`, `findBySlug`, `updateBranding`, `list`
 - [x] Créer `tenants.controller.ts` avec les 4 endpoints (voir §5.1)
 - [x] Créer les DTOs Zod (`CreateTenantDto`, `UpdateTenantBrandingDto`)
-- [ ] Ajouter les abilities CASL : `manage Tenant` pour `super_admin`, `update own Tenant` pour `admin`
+- [x] Ajouter les abilities CASL : `manage:Tenant`, `read:Tenant:own`, `update:Tenant:own` dans le seed — `admin` reçoit les deux dernières, `super_admin` via `manage:all`
 - [ ] Tests unitaires du service
 - [ ] Tests E2E : création tenant + admin, isolation entre tenants
 
@@ -1227,7 +1227,7 @@ Compteur vivant à mettre à jour par Claude Code après chaque case cochée :
 
 ```
 Phase 0: [ 3 / 6 ]    →  50 %
-Phase 1: [14 / 22 ]   →  64 %
+Phase 1: [15 / 22 ]   →  68 %
 Phase 2: [23 / 35 ]   →  66 %
 Phase 3: [19 / 27 ]   →  70 %
 Phase 4: [26 / 28 ]   →  93 %
@@ -1236,7 +1236,7 @@ Phase 6: [ 9 / 10 ]   →  90 %
 Phase 7: [10 / 14 ]   →  71 %
 Phase 8: [ 0 / 8 ]    →   0 %
 ────────────────────────────────
-TOTAL:   [122 / 170 ] →  72 %
+TOTAL:   [123 / 170 ] →  72 %
 ```
 
 ---

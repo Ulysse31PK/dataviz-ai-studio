@@ -10,7 +10,7 @@ const SYSTEM_ROLES = [
   {
     name: 'admin',
     label: 'Admin',
-    description: 'Gestion des utilisateurs et des rôles',
+    description: 'Gestion des utilisateurs, des rôles et du tenant',
     abilities: [
       'create:User',
       'read:User',
@@ -24,6 +24,9 @@ const SYSTEM_ROLES = [
       'read:Ability',
       'update:Ability',
       'delete:Ability',
+      // Tenant management
+      'read:Tenant:own',
+      'update:Tenant:own',
     ],
   },
   {

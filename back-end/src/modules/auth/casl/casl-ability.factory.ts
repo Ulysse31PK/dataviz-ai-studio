@@ -5,9 +5,11 @@ import { createPrismaAbility, PrismaQuery, Subjects } from '@casl/prisma';
 import { JwtPayload } from '@common/decorators';
 import { CachedAbility, RolesService } from '@modules/roles/roles.service';
 import { Injectable } from '@nestjs/common';
-import { Ability as AbilityModel, Role as RoleModel, User } from '@prism';
+import { Ability as AbilityModel, Role as RoleModel, Tenant, User } from '@prism';
 
-type AppSubjects = Subjects<{ User: User; Role: RoleModel; Ability: AbilityModel }> | 'all';
+type AppSubjects =
+  | Subjects<{ User: User; Role: RoleModel; Ability: AbilityModel; Tenant: Tenant }>
+  | 'all';
 export type AppAbility = PureAbility<[string, AppSubjects], PrismaQuery>;
 
 /**

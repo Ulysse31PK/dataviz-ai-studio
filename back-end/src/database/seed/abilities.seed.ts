@@ -68,6 +68,27 @@ const ABILITIES = [
     subject: 'Ability',
     description: 'Supprimer une ability',
   },
+  // Tenant
+  {
+    name: 'manage:Tenant',
+    action: 'manage',
+    subject: 'Tenant',
+    description: 'Gérer tous les tenants (super_admin)',
+  },
+  {
+    name: 'read:Tenant:own',
+    action: 'read',
+    subject: 'Tenant',
+    conditions: { id: '$user.tenantId' },
+    description: 'Lire les infos de son propre tenant',
+  },
+  {
+    name: 'update:Tenant:own',
+    action: 'update',
+    subject: 'Tenant',
+    conditions: { id: '$user.tenantId' },
+    description: 'Modifier le branding de son propre tenant',
+  },
 ];
 
 /** Upsert toutes les abilities et retourne un map name → id */
