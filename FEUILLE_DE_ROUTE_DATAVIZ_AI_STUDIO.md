@@ -874,7 +874,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Étendre `PrismaService` avec le middleware `$extends` qui injecte `tenantId` sur les modèles scopés
 - [x] Ajouter `tenantId` au `JwtPayload` et à la génération du JWT dans `AuthService`
 - [x] Modifier le `CurrentUser` decorator pour exposer `tenantId`
-- [ ] Tests unitaires : le middleware Prisma filtre bien par `tenantId`
+- [x] Tests unitaires : le middleware Prisma filtre bien par `tenantId`
 - [ ] Tests E2E : user tenant A ne voit pas les users tenant B
 
 ### 1.3 TenantsModule
@@ -884,7 +884,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Créer `tenants.controller.ts` avec les 4 endpoints (voir §5.1)
 - [x] Créer les DTOs Zod (`CreateTenantDto`, `UpdateTenantBrandingDto`)
 - [x] Ajouter les abilities CASL : `manage:Tenant`, `read:Tenant:own`, `update:Tenant:own` dans le seed — `admin` reçoit les deux dernières, `super_admin` via `manage:all`
-- [ ] Tests unitaires du service
+- [x] Tests unitaires du service
 - [ ] Tests E2E : création tenant + admin, isolation entre tenants
 
 ### 1.4 Seed enrichi
@@ -1030,9 +1030,11 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 ### 4.2 Dashboard
 
 - [x] Créer layout `(dashboard)/layout.tsx` avec sidebar + header + sélecteur tenant (si super_admin)
+- [x] Page `/dashboard` : KPI cards (CA mois, top produit, alertes stock), top-5 produits, alertes stock, CTA chat
 - [x] Page `/products` : table TanStack + filtres + alerte stock bas
 - [x] Page `/customers` : table TanStack + modale création
 - [x] Page `/transactions` : table + badges type/statut + source IA
+- [x] Page `/transactions/[id]` : détail avec items table, meta card, action annuler
 - [x] Page `/reports` : liste + bouton génération + download URL signée
 
 ### 4.3 Chat
