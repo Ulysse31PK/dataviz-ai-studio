@@ -21,6 +21,15 @@ interface ReRegistrationWarningEmailData {
   name: string;
 }
 
+interface SubscriptionExpiryReminderEmailData {
+  email: string;
+  name: string;
+  tenantName: string;
+  plan: string;
+  expiryDate: string;
+  renewUrl: string;
+}
+
 @Injectable()
 export class MailQueueProducer {
   private readonly logger = new Logger(MailQueueProducer.name);
@@ -43,5 +52,11 @@ export class MailQueueProducer {
     const correlationId = requestStore.getStore()?.correlationId;
     this.logger.log(`Enqueuing re-registration warning email for ${data.email}`);
     await this.mailQueue.add('re-registration-warning', { ...data, correlationId });
+  }
+
+  async sendSubscriptionExpiryReminderEmail(data: SubscriptionExpiryReminderEmailData) {
+    const correlationId = requestStore.getStore()?.correlationId;
+    this.logger.log(`Enqueuing subscription expiry reminder for ${data.email}`);
+    await this.mailQueue.add('subscription-expiry-reminder', { ...data, correlationId });
   }
 }

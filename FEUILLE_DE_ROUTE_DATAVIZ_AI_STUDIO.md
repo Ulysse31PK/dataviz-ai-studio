@@ -1114,13 +1114,13 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] `@nestjs/schedule` déjà installé (`^6.1.1`)
 - [x] Cron daily dans `SubscriptionsService.runBillingCron()` : TRIAL expiré → PAST_DUE, ACTIVE expiré → PAST_DUE, PAST_DUE 7j → SUSPENDED
 - [x] `ScheduleModule.forRoot()` ajouté dans `app.module.ts`
-- [ ] Email rappel J-3 via BullMQ mail
+- [x] Email rappel J-3 via BullMQ mail
 
 ### 5.6 Génération factures PDF
 
-- [ ] Worker BullMQ `generate-invoice-pdf`
-- [ ] Template PDF avec pdfkit
-- [ ] Upload MinIO + `Invoice.pdfUrl`
+- [x] Worker BullMQ `generate-invoice-pdf`
+- [x] Template PDF avec pdfkit
+- [x] Upload MinIO + `Invoice.pdfUrl`
 
 ### 5.7 Checkpoint Phase 5
 
@@ -1231,12 +1231,12 @@ Phase 1: [14 / 22 ]   →  64 %
 Phase 2: [23 / 35 ]   →  66 %
 Phase 3: [19 / 27 ]   →  70 %
 Phase 4: [26 / 28 ]   →  93 %
-Phase 5: [14 / 20 ]   →  70 %
+Phase 5: [18 / 20 ]   →  90 %
 Phase 6: [ 8 / 10 ]   →  80 %
 Phase 7: [ 9 / 14 ]   →  64 %
 Phase 8: [ 0 / 8 ]    →   0 %
 ────────────────────────────────
-TOTAL:   [116 / 170 ] →  68 %
+TOTAL:   [120 / 170 ] →  71 %
 ```
 
 ---

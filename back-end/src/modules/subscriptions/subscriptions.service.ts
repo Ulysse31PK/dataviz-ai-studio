@@ -1,4 +1,5 @@
 import { PrismaService } from '@database/prisma.service';
+import { MailQueueProducer } from '@modules/queue/producers/mail-queue.producer';
 import {
   Injectable,
   Logger,
@@ -12,7 +13,10 @@ import { UpdateSubscriptionDto } from './dto/subscription.dto';
 export class SubscriptionsService {
   private readonly logger = new Logger(SubscriptionsService.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly mailQueue: MailQueueProducer,
+  ) {}
 
   async getMySubscription(tenantId: string) {
     const sub = await this.prisma.client.subscription.findUnique({
@@ -166,15 +170,53 @@ export class SubscriptionsService {
     });
     this.logger.log('Expired trials marked as PAST_DUE');
 
-    // Subscriptions expiring in 3 days → reminder (logged only — mail via BullMQ to add later)
+    // Subscriptions expiring in 3 days → send reminder email to all tenant admins
     const expiringSoon = await this.prisma.client.subscription.findMany({
       where: {
         status: 'ACTIVE',
         currentPeriodEnd: { gte: now, lte: in3Days },
       },
-      include: { tenant: true },
+      include: {
+        tenant: {
+          include: {
+            users: {
+              where: {
+                roles: {
+                  some: {
+                    role: { name: { in: ['admin', 'super_admin'] } },
+                  },
+                },
+              },
+              take: 3,
+            },
+          },
+        },
+      },
     });
     this.logger.log(`${expiringSoon.length} subscription(s) expiring within 3 days`);
+
+    for (const sub of expiringSoon) {
+      const expiryDate = sub.currentPeriodEnd.toLocaleDateString('fr-FR', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+      });
+
+      for (const user of sub.tenant?.users ?? []) {
+        try {
+          await this.mailQueue.sendSubscriptionExpiryReminderEmail({
+            email: user.email,
+            name: user.name,
+            tenantName: sub.tenant?.name ?? '',
+            plan: sub.plan,
+            expiryDate,
+            renewUrl: `${process.env['FRONTEND_URL'] ?? 'http://localhost:3000'}/settings/subscription`,
+          });
+        } catch (err) {
+          this.logger.error(`Failed to enqueue reminder for ${user.email}: ${String(err)}`);
+        }
+      }
+    }
 
     this.logger.log('Billing cron completed');
   }

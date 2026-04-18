@@ -7,6 +7,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import * as crypto from 'node:crypto';
+import { InvoicePdfProducer } from './invoice-pdf.producer';
 
 export interface CinetPayInitResponse {
   code: string;
@@ -25,6 +26,7 @@ export class PaymentsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly config: AppConfigService,
+    private readonly invoicePdfProducer: InvoicePdfProducer,
   ) {}
 
   /**
@@ -164,5 +166,13 @@ export class PaymentsService {
     ]);
 
     this.logger.log(`Invoice ${invoiceId} marked PAID — subscription reactivated`);
+
+    // Enqueue PDF generation for the paid invoice
+    try {
+      await this.invoicePdfProducer.enqueue({ invoiceId, tenantId: metadata.tenantId });
+    } catch (err) {
+      // Non-blocking — PDF generation failure should not fail the webhook response
+      this.logger.error(`Failed to enqueue invoice PDF for ${invoiceId}: ${String(err)}`);
+    }
   }
 }
