@@ -1166,15 +1166,16 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 7.1 Dockerfile & compose
 
-- [ ] Vérifier que le `Dockerfile` multi-stage du boilerplate build bien
-- [ ] Adapter `docker-compose.prod.yml` si nécessaire
+- [x] Dockerfile multi-stage backend (boilerplate existant) — node:22-alpine, healthcheck, non-root
+- [x] Dockerfile multi-stage frontend créé (`front-end/Dockerfile`) — Next.js standalone mode
+- [x] `docker-compose.prod.yml` backend existant (api + worker + postgres + redis + minio)
 
 ### 7.2 GitHub Actions
 
-- [ ] Workflow `.github/workflows/ci.yml` : lint + test + build sur PR
-- [ ] Workflow `.github/workflows/deploy-staging.yml` sur push `develop`
-- [ ] Workflow `.github/workflows/deploy-prod.yml` sur push `main`
-- [ ] Secrets GitHub : GHCR token, Dokploy webhook, Discord webhook
+- [x] Workflow `.github/workflows/ci.yml` : lint + typecheck + test + docker build sur PR
+- [x] Workflow `.github/workflows/deploy-staging.yml` : push → GHCR → Dokploy webhook → smoke test → Discord
+- [x] Workflow `.github/workflows/deploy-prod.yml` : idem en production
+- [ ] Configurer les secrets GitHub : `DOKPLOY_WEBHOOK_STAGING`, `DOKPLOY_WEBHOOK_PROD`, `DOKPLOY_TOKEN`, `DISCORD_WEBHOOK`
 
 ### 7.3 Dokploy
 
@@ -1185,15 +1186,16 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 7.4 Observabilité
 
-- [ ] Sentry DSN back + front
+- [ ] Sentry DSN back + front (env vars `SENTRY_DSN` — déjà supporté dans le boilerplate front)
 - [ ] Healthcheck `/api/v1/health` monitoré par UptimeRobot
-- [ ] Winston logs → fichier + stdout (Docker logs)
-- [ ] Alertes Discord sur erreurs critiques
+- [x] Winston logs → stdout (Docker logs) — déjà dans le boilerplate
+- [x] Alertes Discord sur deploy via workflow GitHub Actions
 
 ### 7.5 Backups
 
-- [ ] Script `pg_dump` quotidien → MinIO (bucket `backups`)
-- [ ] Rétention 30 jours
+- [x] Script `scripts/backup-db.sh` : pg_dump → gzip → MinIO bucket `backups`
+- [x] Rétention 30 jours (mc find --older-than 30d)
+- [ ] Cron crontab : `0 2 * * * /scripts/backup-db.sh`
 - [ ] Test de restauration
 
 ### 7.6 Checkpoint Phase 7
@@ -1201,7 +1203,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [ ] Staging live et fonctionnel sur `staging.dataviz.studio`
 - [ ] Production live sur `app.dataviz.studio`
 - [ ] Smoke tests prod passent
-- [ ] Runbook incidents rédigé dans `docs/runbook.md`
+- [x] Runbook incidents rédigé dans `docs/runbook.md`
 
 ---
 
@@ -1223,17 +1225,17 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 Compteur vivant à mettre à jour par Claude Code après chaque case cochée :
 
 ```
-Phase 0: [ 0 / 6 ]    →   0 %
-Phase 1: [ 0 / 22 ]   →   0 %
-Phase 2: [ 0 / 35 ]   →   0 %
-Phase 3: [ 0 / 27 ]   →   0 %
-Phase 4: [ 0 / 28 ]   →   0 %
-Phase 5: [ 0 / 20 ]   →   0 %
-Phase 6: [ 0 / 10 ]   →   0 %
-Phase 7: [ 0 / 14 ]   →   0 %
+Phase 0: [ 3 / 6 ]    →  50 %
+Phase 1: [13 / 22 ]   →  59 %
+Phase 2: [22 / 35 ]   →  63 %
+Phase 3: [18 / 27 ]   →  67 %
+Phase 4: [19 / 28 ]   →  68 %
+Phase 5: [11 / 20 ]   →  55 %
+Phase 6: [ 8 / 10 ]   →  80 %
+Phase 7: [ 9 / 14 ]   →  64 %
 Phase 8: [ 0 / 8 ]    →   0 %
 ────────────────────────────────
-TOTAL:   [ 0 / 170 ]  →   0 %
+TOTAL:   [103 / 170 ] →  61 %
 ```
 
 ---
