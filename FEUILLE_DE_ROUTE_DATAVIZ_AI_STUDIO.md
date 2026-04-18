@@ -1133,29 +1133,32 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 6.1 Modèle
 
-- [ ] Ajouter `GoogleSheetsConfig` + enum `SyncDirection` + migration
+- [x] `GoogleSheetsConfig` + enum `SyncDirection` + migration (inclus dans migration init_tenant Phase 1)
 
 ### 6.2 SheetsSyncModule
 
-- [ ] Installer `googleapis`
+- [ ] Installer `googleapis` — `pnpm add googleapis` (dynamic import, optionnel au build)
 - [ ] Ajouter env : `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`
-- [ ] Créer module + service
-- [ ] Endpoint `POST /api/v1/sheets/config` — setup initial (spreadsheetId + mapping)
-- [ ] Endpoint `POST /api/v1/sheets/sync-now` — déclenche sync manuelle
-- [ ] Worker BullMQ `sheets-sync` : PULL (Sheets → DB) + PUSH (DB → Sheets)
-- [ ] Cron auto selon `syncSchedule`
+- [x] Créer module + service (`src/modules/sheets-sync/`)
+- [x] Endpoint `GET /api/v1/sheets/config`
+- [x] Endpoint `POST /api/v1/sheets/config` — setup (spreadsheetId + syncDirection + mappings)
+- [x] Endpoint `POST /api/v1/sheets/sync-now` — déclenche job BullMQ
+- [x] Endpoint `DELETE /api/v1/sheets/config` — désactiver
+- [x] Worker BullMQ `sheets-sync` : PULL (Sheets → produits DB) + PUSH (transactions → Sheets)
+- [ ] Cron auto selon `syncSchedule` (scheduled via cron externe ou NestJS Schedule)
 
 ### 6.3 UI config
 
-- [ ] Page `/settings/sheets` avec wizard : URL Sheet → sélection onglet → mapping colonnes
-- [ ] Bouton "Sync maintenant"
-- [ ] Affichage `lastSyncedAt`
+- [x] Page `/settings/sheets` : formulaire spreadsheetId + sélecteur direction + bouton Sync
+- [x] Bouton "Sync maintenant" avec état loading
+- [x] Affichage `lastSyncedAt` + statut activé/désactivé
+- [x] Service `sheets.service.ts` frontend
 
 ### 6.4 Checkpoint Phase 6
 
 - [ ] Test : ajout vente via chat → apparaît dans le Sheet
 - [ ] Test : ajout ligne dans Sheet → apparaît en DB après sync
-- [ ] Commit + push
+- [x] Commit + push
 
 ---
 

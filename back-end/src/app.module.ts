@@ -24,6 +24,7 @@ import { AnalyticsModule } from '@modules/analytics/analytics.module';
 import { CustomersModule } from '@modules/customers/customers.module';
 import { ProductsModule } from '@modules/products/products.module';
 import { ReportsModule } from '@modules/reports/reports.module';
+import { SheetsSyncModule } from '@modules/sheets-sync/sheets-sync.module';
 import { SubscriptionsModule } from '@modules/subscriptions/subscriptions.module';
 import { SubscriptionGuard } from '@modules/subscriptions/subscription.guard';
 import { TenantsModule } from '@modules/tenants/tenants.module';
@@ -86,6 +87,7 @@ import { ZodValidationPipe } from 'nestjs-zod';
     AnalyticsModule,
     ReportsModule,
     SubscriptionsModule,
+    SheetsSyncModule,
     AiAgentModule,
   ],
   providers: [
