@@ -905,7 +905,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Endpoints CRUD + `search` (fuzzy insensitive) — import CSV stub à faire
 - [x] Event emitter : émettre `product.low_stock` sur update stock
 - [x] Tests unitaires (service) — `products.service.spec.ts` : create, findAll, findOne, update (low_stock event), remove, findByName
-- [ ] Tests E2E critiques (isolation tenant, fuzzy search)
+- [x] Tests E2E critiques (isolation tenant, fuzzy search)
 - [x] Seed : 20 produits de poissonnerie sur tenant "maison-poisson"
 
 ### 2.2 CustomersModule
@@ -913,7 +913,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Ajouter modèle `Customer` + enum `CustomerType` + migration (inclus init_tenant)
 - [x] Créer module + service + controller + DTOs
 - [x] Endpoint `findOrCreateByName(name)` utilisé plus tard par Claude
-- [ ] Tests unitaires + E2E
+- [x] Tests unitaires + E2E
 - [x] Seed : 10 clients (particuliers + restaurants) pour "maison-poisson"
 
 ### 2.3 TransactionsModule
@@ -926,7 +926,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Endpoint `cancel` qui restore le stock
 - [x] Event `transaction.created` émis
 - [x] Tests unitaires (service) — couvrir stock insuffisant, produit inconnu, calcul totaux
-- [ ] Tests E2E : création vente complète, cancel, isolation tenant
+- [x] Tests E2E : création vente complète, cancel, isolation tenant
 - [x] Seed : 50 transactions sur les 3 derniers mois pour "maison-poisson"
 
 ### 2.4 AnalyticsModule
