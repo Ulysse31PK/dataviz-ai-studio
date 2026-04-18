@@ -44,6 +44,20 @@ export class TenantsController {
     return this.tenantsService.list(Number(page), Number(limit));
   }
 
+  /** GET /api/v1/tenants/subscriptions — super_admin: all tenant subscriptions summary */
+  @Roles('super_admin')
+  @Get('subscriptions')
+  listSubscriptions() {
+    return this.tenantsService.listSubscriptions();
+  }
+
+  /** GET /api/v1/tenants/usage — super_admin: AI usage this month by tenant */
+  @Roles('super_admin')
+  @Get('usage')
+  listUsage() {
+    return this.tenantsService.listUsage();
+  }
+
   @Roles('super_admin')
   @Get(':id')
   findOne(@Param('id') id: string) {

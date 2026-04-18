@@ -24,6 +24,8 @@ import { AnalyticsModule } from '@modules/analytics/analytics.module';
 import { CustomersModule } from '@modules/customers/customers.module';
 import { ProductsModule } from '@modules/products/products.module';
 import { ReportsModule } from '@modules/reports/reports.module';
+import { SubscriptionsModule } from '@modules/subscriptions/subscriptions.module';
+import { SubscriptionGuard } from '@modules/subscriptions/subscription.guard';
 import { TenantsModule } from '@modules/tenants/tenants.module';
 import { TransactionsModule } from '@modules/transactions/transactions.module';
 import { UsersModule } from '@modules/users/users.module';
@@ -31,6 +33,7 @@ import { ThrottlerStorageRedisService } from '@nest-lab/throttler-storage-redis'
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
+import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import Redis from 'ioredis';
 import { ZodValidationPipe } from 'nestjs-zod';
@@ -42,6 +45,7 @@ import { ZodValidationPipe } from 'nestjs-zod';
     LoggerModule,
     AppCacheModule,
     EventEmitterModule.forRoot(),
+    ScheduleModule.forRoot(),
     ThrottlerModule.forRootAsync({
       useFactory: (config: AppConfigService) => {
         const redisClient = new Redis({
@@ -81,6 +85,7 @@ import { ZodValidationPipe } from 'nestjs-zod';
     TransactionsModule,
     AnalyticsModule,
     ReportsModule,
+    SubscriptionsModule,
     AiAgentModule,
   ],
   providers: [
@@ -91,6 +96,7 @@ import { ZodValidationPipe } from 'nestjs-zod';
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
     { provide: APP_GUARD, useClass: AbilitiesGuard },
+    { provide: APP_GUARD, useClass: SubscriptionGuard },
     { provide: APP_GUARD, useClass: ThrottlerGuard },
   ],
 })

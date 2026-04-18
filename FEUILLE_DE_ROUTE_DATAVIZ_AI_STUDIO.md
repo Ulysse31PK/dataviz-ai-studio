@@ -1083,20 +1083,21 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 5.1 Modèles DB
 
-- [ ] Ajouter `Subscription`, `Invoice`, `UsageRecord`, enums + migration
-- [ ] Seed : subscription TRIAL pour tenant "maison-poisson"
+- [x] Ajouter `Subscription`, `Invoice`, `UsageRecord`, enums + migration (inclus dans migration init_tenant Phase 1)
+- [x] Seed : subscription TRIAL pour tenant "maison-poisson" (inclus dans tenant.seed.ts Phase 1)
 
 ### 5.2 SubscriptionsModule
 
-- [ ] Module + service + controller + DTOs
-- [ ] Endpoints : `GET /me` (subscription courant), `GET /invoices`, `GET /usage`
-- [ ] Endpoint super-admin : `PATCH /tenants/:id/subscription` (upgrade/downgrade manuel)
+- [x] Module + service + controller + DTOs (`src/modules/subscriptions/`)
+- [x] Endpoints : `GET /me`, `GET /usage`, `GET /` (super_admin), `GET /usage/all` (super_admin)
+- [x] Endpoint super-admin : `PATCH /subscriptions/:tenantId` (upgrade/downgrade manuel)
+- [x] Endpoints super-admin dans TenantsController : `GET /tenants/subscriptions`, `GET /tenants/usage`
 
 ### 5.3 SubscriptionGuard
 
-- [ ] Créer le guard (voir §9.4)
-- [ ] Appliquer en `APP_GUARD` après `JwtAuthGuard`
-- [ ] Exceptions : endpoints d'auth et de paiement NE passent PAS par ce guard
+- [x] Créer le guard (`src/modules/subscriptions/subscription.guard.ts`)
+- [x] Appliquer en `APP_GUARD` après `AbilitiesGuard` dans `app.module.ts`
+- [x] Routes `@Public()` et super_admin contournent le guard
 - [ ] Tests E2E : tenant SUSPENDED → 402
 
 ### 5.4 Paiement CinetPay
@@ -1109,10 +1110,10 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 5.5 Cron facturation
 
-- [ ] Installer `@nestjs/schedule` si pas déjà
-- [ ] Créer `subscriptions/billing.cron.ts` avec le job daily (voir §9.3)
+- [x] `@nestjs/schedule` déjà installé (`^6.1.1`)
+- [x] Cron daily dans `SubscriptionsService.runBillingCron()` : TRIAL expiré → PAST_DUE, ACTIVE expiré → PAST_DUE, PAST_DUE 7j → SUSPENDED
+- [x] `ScheduleModule.forRoot()` ajouté dans `app.module.ts`
 - [ ] Email rappel J-3 via BullMQ mail
-- [ ] Transition `PAST_DUE` → `SUSPENDED` après 7j
 
 ### 5.6 Génération factures PDF
 
@@ -1124,7 +1125,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 - [ ] Test E2E : tenant TRIAL expiré → passage auto en SUSPENDED → blocage accès
 - [ ] Test E2E : simulation webhook paiement → Invoice marquée PAID → subscription réactivée
-- [ ] Commit + push
+- [x] Commit + push
 
 ---
 

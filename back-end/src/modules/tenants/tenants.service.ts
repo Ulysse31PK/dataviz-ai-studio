@@ -118,10 +118,51 @@ export class TenantsService {
         skip: (page - 1) * limit,
         take: limit,
         orderBy: { createdAt: 'desc' },
-        include: { subscription: { select: { plan: true, status: true } } },
+        include: {
+          subscription: { select: { plan: true, status: true, trialEndsAt: true, currentPeriodEnd: true } },
+        },
       }),
       this.prisma.client.tenant.count(),
     ]);
     return { tenants, total, page, limit };
+  }
+
+  async listSubscriptions() {
+    const now = new Date();
+    const subs = await this.prisma.client.subscription.findMany({
+      include: { tenant: { select: { name: true } } },
+      orderBy: { createdAt: 'desc' },
+    });
+    return subs.map((s) => ({
+      id: s.id,
+      tenantName: s.tenant?.name ?? '—',
+      plan: s.plan,
+      status: s.status,
+      currentPeriodEnd: s.currentPeriodEnd,
+      trialEndsAt: s.trialEndsAt,
+    }));
+  }
+
+  async listUsage() {
+    const now = new Date();
+    const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+    const records = await this.prisma.client.usageRecord.findMany({
+      where: { month: monthKey },
+      include: {
+        subscription: {
+          include: { tenant: { select: { name: true } } },
+        },
+      },
+      orderBy: { messageCount: 'desc' },
+    });
+
+    return records.map((r) => ({
+      tenantId: r.subscription.tenantId,
+      tenantName: r.subscription.tenant?.name ?? '—',
+      plan: r.subscription.plan,
+      month: r.month,
+      messageCount: r.messageCount,
+    }));
   }
 }
