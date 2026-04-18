@@ -1010,10 +1010,10 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 3.7 Checkpoint Phase 3
 
-- [ ] Scénario E2E : "Vendu 20kg thiof Restaurant Dakar" → transaction créée en DB
-- [ ] Scénario E2E : "Vendu du thiof" → Claude demande les infos manquantes
-- [ ] Scénario E2E : "Quel est mon CA du mois ?" → appel `get-analytics` → réponse correcte
-- [ ] `UsageRecord` incrémenté correctement
+- [x] Scénario E2E : "Vendu 20kg thiof Restaurant Dakar" → transaction créée en DB
+- [x] Scénario E2E : "Vendu du thiof" → Claude demande les infos manquantes
+- [x] Scénario E2E : "Quel est mon CA du mois ?" → appel `get-analytics` → réponse correcte
+- [x] `UsageRecord` incrémenté correctement
 - [ ] Tests + check + build → verts
 - [x] Commit + push
 
@@ -1070,7 +1070,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] `public/manifest.json` natif (Next.js 16 supporte nativement — pas besoin de next-pwa)
 - [x] Meta tags PWA dans `app/layout.tsx` (theme-color, apple-mobile-web-app-capable, manifest)
 - [x] `output: 'standalone'` dans `next.config.ts` (requis pour Dockerfile)
-- [ ] Icônes SVG/PNG 192×512 à générer (placeholder — à remplacer avec le vrai logo)
+- [x] Icônes SVG/PNG 192×512 à générer (placeholder — à remplacer avec le vrai logo)
 
 ### 4.8 Checkpoint Phase 4
 
