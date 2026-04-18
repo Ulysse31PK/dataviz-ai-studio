@@ -1187,7 +1187,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 7.4 Observabilité
 
-- [ ] Sentry DSN back + front (env vars `SENTRY_DSN` — déjà supporté dans le boilerplate front)
+- [x] Sentry DSN back + front — frontend déjà câblé (`error-boundary.tsx`), backend `main.ts` initialise Sentry via dynamic import si `SENTRY_DSN` est défini (graceful no-op si `@sentry/nestjs` non installé)
 - [ ] Healthcheck `/api/v1/health` monitoré par UptimeRobot
 - [x] Winston logs → stdout (Docker logs) — déjà dans le boilerplate
 - [x] Alertes Discord sur deploy via workflow GitHub Actions
@@ -1233,10 +1233,10 @@ Phase 3: [19 / 27 ]   →  70 %
 Phase 4: [26 / 28 ]   →  93 %
 Phase 5: [18 / 20 ]   →  90 %
 Phase 6: [ 9 / 10 ]   →  90 %
-Phase 7: [ 9 / 14 ]   →  64 %
+Phase 7: [10 / 14 ]   →  71 %
 Phase 8: [ 0 / 8 ]    →   0 %
 ────────────────────────────────
-TOTAL:   [121 / 170 ] →  71 %
+TOTAL:   [122 / 170 ] →  72 %
 ```
 
 ---

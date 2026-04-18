@@ -7,7 +7,30 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
 
+/**
+ * Initialise Sentry APM si SENTRY_DSN est défini et que le package est installé.
+ * Dégradation gracieuse : si @sentry/nestjs n'est pas installé, on continue sans APM.
+ * Pour activer : pnpm add @sentry/nestjs && set SENTRY_DSN=https://...@sentry.io/...
+ */
+async function initSentry(dsn: string): Promise<void> {
+  try {
+    const Sentry = await import('@sentry/nestjs');
+    Sentry.init({
+      dsn,
+      environment: process.env['NODE_ENV'] ?? 'development',
+      tracesSampleRate: process.env['NODE_ENV'] === 'production' ? 0.1 : 1.0,
+    });
+    Logger.log('Sentry APM initialized', 'Bootstrap');
+  } catch {
+    Logger.warn('Sentry package not installed — APM disabled. Install with: pnpm add @sentry/nestjs', 'Bootstrap');
+  }
+}
+
 async function bootstrap() {
+  const sentryDsn = process.env['SENTRY_DSN'];
+  if (sentryDsn) {
+    await initSentry(sentryDsn);
+  }
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
 
   const config = app.get(AppConfigService);
