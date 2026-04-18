@@ -5,6 +5,36 @@ import { seedRoles } from './roles.seed';
 import { backfillUserTenants, seedDefaultTenant, seedMaisonPoisson } from './tenant.seed';
 import { seedUsers } from './users.seed';
 
+async function seedTestConversation(tenantId: string, userId: string) {
+  const existing = await prisma.conversation.findFirst({ where: { tenantId } });
+  if (existing) {
+    console.log('  ✓ Test conversation already exists');
+    return;
+  }
+  const conv = await prisma.conversation.create({
+    data: {
+      tenantId,
+      userId,
+      title: 'Conversation de test',
+    },
+  });
+  await prisma.message.create({
+    data: {
+      conversationId: conv.id,
+      role: 'USER',
+      content: 'Quel est mon chiffre d\'affaires du mois ?',
+    },
+  });
+  await prisma.message.create({
+    data: {
+      conversationId: conv.id,
+      role: 'ASSISTANT',
+      content: 'Je consulte vos données... Votre CA du mois s\'élève à 875 000 XOF sur 32 transactions.',
+    },
+  });
+  console.log('  ✓ Test conversation seeded');
+}
+
 async function main() {
   console.log('🌱 Starting seed...');
 
@@ -25,6 +55,7 @@ async function main() {
     const adminUser = await prisma.user.findFirst({ where: { tenantId: pilotTenant.id } });
     if (adminUser) {
       await seedTransactions(pilotTenant.id, adminUser.id, productIds, customerIds);
+      await seedTestConversation(pilotTenant.id, adminUser.id);
     }
   }
 

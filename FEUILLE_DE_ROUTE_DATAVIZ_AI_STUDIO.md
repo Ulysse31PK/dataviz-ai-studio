@@ -864,7 +864,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Créer une migration `init_tenant` : migration SQL créée dans `prisma/migrations/20260417000000_init_tenant/`
 - [x] Créer un seed `default_tenant` dans `src/database/seed/tenant.seed.ts` : 1 tenant "default" pour backfill
 - [x] Script de backfill : `backfillUserTenants()` dans le seed — met à jour les users sans tenantId
-- [ ] Passer `tenantId` en `NOT NULL` (nouvelle migration — à faire après backfill)
+- [x] Passer `tenantId` en `NOT NULL` — migration `20260418000001_tenant_id_not_null` + schema.prisma mis à jour
 - [ ] Lancer `pnpm db:generate` et vérifier que le type `User` contient bien `tenantId`
 
 ### 1.2 AsyncLocalStorage + Middleware
@@ -899,7 +899,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 ### 2.1 ProductsModule
 
 - [x] Ajouter modèles `Product` au schema + migration (inclus dans migration init_tenant)
-- [ ] Créer migration SQL manuelle pour l'extension `pg_trgm` et l'index GIN sur `Product.name`
+- [x] Migration `20260418000002_pg_trgm_product_index` : `CREATE EXTENSION pg_trgm` + GIN index sur `Product.name` et `Customer.name`
 - [x] Créer `src/modules/products/products.module.ts` + service + controller
 - [x] DTOs Zod : `CreateProductDto`, `UpdateProductDto`, `ProductFilterDto`
 - [x] Endpoints CRUD + `search` (fuzzy insensitive) — import CSV stub à faire
@@ -945,7 +945,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Créer module + service + controller + worker BullMQ
 - [x] Template PDF basique (header tenant + tableau transactions + totaux)
 - [x] Upload MinIO + URL signée 24h (via `storage.upload` + `storage.getSignedUrl`)
-- [ ] WebSocket push `report.ready`
+- [x] WebSocket push `report.ready` — `ReportsProcessor` émet `emitToRoom(tenant:{id}, 'report.ready', ...)` via `GatewayService`
 - [ ] Tests : génération PDF passe bien, URL accessible
 
 ### 2.6 Checkpoint Phase 2
@@ -972,7 +972,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 ### 3.2 Modèles DB
 
 - [x] Ajouter `Conversation`, `Message`, enum `MessageRole` au schema + migration (inclus init_tenant)
-- [ ] Seed : 1 conversation de test
+- [x] Seed : 1 conversation de test avec 2 messages — `seedTestConversation()` dans `seed/index.ts`
 
 ### 3.3 Tools
 
@@ -1227,16 +1227,16 @@ Compteur vivant à mettre à jour par Claude Code après chaque case cochée :
 
 ```
 Phase 0: [ 3 / 6 ]    →  50 %
-Phase 1: [13 / 22 ]   →  59 %
-Phase 2: [22 / 35 ]   →  63 %
-Phase 3: [18 / 27 ]   →  67 %
+Phase 1: [14 / 22 ]   →  64 %
+Phase 2: [23 / 35 ]   →  66 %
+Phase 3: [19 / 27 ]   →  70 %
 Phase 4: [26 / 28 ]   →  93 %
 Phase 5: [11 / 20 ]   →  55 %
 Phase 6: [ 8 / 10 ]   →  80 %
 Phase 7: [ 9 / 14 ]   →  64 %
 Phase 8: [ 0 / 8 ]    →   0 %
 ────────────────────────────────
-TOTAL:   [110 / 170 ] →  65 %
+TOTAL:   [113 / 170 ] →  66 %
 ```
 
 ---

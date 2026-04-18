@@ -1,4 +1,5 @@
 import { PrismaService } from '@database/prisma.service';
+import { GatewayService } from '@modules/gateway/gateway.service';
 import { StorageService } from '@modules/storage/storage.service';
 import { Processor, WorkerHost } from '@nestjs/bullmq';
 import { Logger } from '@nestjs/common';
@@ -13,12 +14,13 @@ export class ReportsProcessor extends WorkerHost {
     private readonly prisma: PrismaService,
     private readonly storage: StorageService,
     private readonly reportsService: ReportsService,
+    private readonly gatewayService: GatewayService,
   ) {
     super();
   }
 
   async process(job: Job<ReportJob>): Promise<void> {
-    const { reportId, tenantId, type } = job.data;
+    const { reportId, tenantId } = job.data;
     this.logger.log(`Generating PDF report ${reportId} for tenant ${tenantId}`);
 
     try {
@@ -32,6 +34,12 @@ export class ReportsProcessor extends WorkerHost {
 
       this.reportsService.updateReport(reportId, 'READY', url);
       this.logger.log(`Report ${reportId} ready: ${url}`);
+
+      // Push WebSocket event to all sockets in the tenant room
+      this.gatewayService.emitToRoom(`tenant:${tenantId}`, 'report.ready', {
+        reportId,
+        url,
+      });
     } catch (err) {
       this.logger.error(`Report ${reportId} failed: ${String(err)}`);
       this.reportsService.updateReport(reportId, 'FAILED');
