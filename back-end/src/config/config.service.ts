@@ -112,6 +112,22 @@ export class AppConfigService {
     };
   }
 
+  get cinetpay() {
+    return {
+      apiKey: this.configService.get('CINETPAY_API_KEY') ?? '',
+      siteId: this.configService.get('CINETPAY_SITE_ID') ?? '',
+      secret: this.configService.get('CINETPAY_SECRET') ?? '',
+      notifyUrl: this.configService.get('CINETPAY_NOTIFY_URL') ?? '',
+    };
+  }
+
+  get googleSheets() {
+    return {
+      serviceAccountEmail: this.configService.get('GOOGLE_SERVICE_ACCOUNT_EMAIL') ?? '',
+      privateKey: this.configService.get('GOOGLE_PRIVATE_KEY') ?? '',
+    };
+  }
+
   get frontendUrl(): string {
     return this.configService.get('FRONTEND_URL');
   }

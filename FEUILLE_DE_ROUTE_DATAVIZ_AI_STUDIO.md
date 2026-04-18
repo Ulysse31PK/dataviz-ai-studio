@@ -1103,10 +1103,10 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 5.4 Paiement CinetPay
 
-- [ ] Ajouter env : `CINETPAY_API_KEY`, `CINETPAY_SITE_ID`, `CINETPAY_SECRET`
-- [ ] Créer `payments/cinetpay.service.ts` — init paiement + vérification webhook HMAC
-- [ ] Endpoint `POST /api/v1/payments/init/:invoiceId`
-- [ ] Endpoint webhook `POST /api/v1/webhooks/cinetpay` (Public)
+- [x] Ajouter env : `CINETPAY_API_KEY`, `CINETPAY_SITE_ID`, `CINETPAY_SECRET`
+- [x] Créer `payments/payments.service.ts` — init paiement + vérification webhook HMAC
+- [x] Endpoint `POST /api/v1/payments/init/:invoiceId`
+- [x] Endpoint webhook `POST /api/v1/webhooks/cinetpay` (Public)
 - [ ] Tests avec sandbox CinetPay
 
 ### 5.5 Cron facturation
@@ -1231,12 +1231,12 @@ Phase 1: [14 / 22 ]   →  64 %
 Phase 2: [23 / 35 ]   →  66 %
 Phase 3: [19 / 27 ]   →  70 %
 Phase 4: [26 / 28 ]   →  93 %
-Phase 5: [11 / 20 ]   →  55 %
+Phase 5: [14 / 20 ]   →  70 %
 Phase 6: [ 8 / 10 ]   →  80 %
 Phase 7: [ 9 / 14 ]   →  64 %
 Phase 8: [ 0 / 8 ]    →   0 %
 ────────────────────────────────
-TOTAL:   [113 / 170 ] →  66 %
+TOTAL:   [116 / 170 ] →  68 %
 ```
 
 ---

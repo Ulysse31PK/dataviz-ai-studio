@@ -63,6 +63,16 @@ export const envSchema = z.object({
   ANTHROPIC_MODEL: z.string().default('claude-sonnet-4-6'),
   ANTHROPIC_MAX_TOKENS: z.coerce.number().default(4096),
 
+  // CinetPay payment gateway (optional — only required in prod with billing)
+  CINETPAY_API_KEY: z.string().min(1).optional(),
+  CINETPAY_SITE_ID: z.string().min(1).optional(),
+  CINETPAY_SECRET: z.string().min(1).optional(),
+  CINETPAY_NOTIFY_URL: z.string().url().optional(),
+
+  // Google Sheets sync (optional)
+  GOOGLE_SERVICE_ACCOUNT_EMAIL: z.string().email().optional(),
+  GOOGLE_PRIVATE_KEY: z.string().min(1).optional(),
+
   FRONTEND_URL: z.string().url().default('http://localhost:3000'),
   HEALTH_TOKEN: z.string().min(1).optional(),
 

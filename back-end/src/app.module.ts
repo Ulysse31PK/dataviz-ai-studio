@@ -20,6 +20,7 @@ import { QueueModule } from '@modules/queue/queue.module';
 import { RolesModule } from '@modules/roles/roles.module';
 import { StorageModule } from '@modules/storage/storage.module';
 import { AiAgentModule } from '@modules/ai-agent/ai-agent.module';
+import { PaymentsModule } from '@modules/payments/payments.module';
 import { AnalyticsModule } from '@modules/analytics/analytics.module';
 import { CustomersModule } from '@modules/customers/customers.module';
 import { ProductsModule } from '@modules/products/products.module';
@@ -89,6 +90,7 @@ import { ZodValidationPipe } from 'nestjs-zod';
     SubscriptionsModule,
     SheetsSyncModule,
     AiAgentModule,
+    PaymentsModule,
   ],
   providers: [
     { provide: APP_PIPE, useClass: ZodValidationPipe },
