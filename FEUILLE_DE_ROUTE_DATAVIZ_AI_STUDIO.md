@@ -1146,7 +1146,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Endpoint `POST /api/v1/sheets/sync-now` — déclenche job BullMQ
 - [x] Endpoint `DELETE /api/v1/sheets/config` — désactiver
 - [x] Worker BullMQ `sheets-sync` : PULL (Sheets → produits DB) + PUSH (transactions → Sheets)
-- [ ] Cron auto selon `syncSchedule` (scheduled via cron externe ou NestJS Schedule)
+- [x] Cron auto selon `syncSchedule` (NestJS SchedulerRegistry — cron job dynamique par tenant, enregistré via `onModuleInit`)
 
 ### 6.3 UI config
 
@@ -1232,11 +1232,11 @@ Phase 2: [23 / 35 ]   →  66 %
 Phase 3: [19 / 27 ]   →  70 %
 Phase 4: [26 / 28 ]   →  93 %
 Phase 5: [18 / 20 ]   →  90 %
-Phase 6: [ 8 / 10 ]   →  80 %
+Phase 6: [ 9 / 10 ]   →  90 %
 Phase 7: [ 9 / 14 ]   →  64 %
 Phase 8: [ 0 / 8 ]    →   0 %
 ────────────────────────────────
-TOTAL:   [120 / 170 ] →  71 %
+TOTAL:   [121 / 170 ] →  71 %
 ```
 
 ---

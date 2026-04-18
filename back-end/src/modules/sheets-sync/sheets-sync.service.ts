@@ -4,22 +4,77 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  OnModuleInit,
 } from '@nestjs/common';
 import { InjectQueue } from '@nestjs/bullmq';
+import { SchedulerRegistry } from '@nestjs/schedule';
 import { Queue } from 'bullmq';
+import { CronJob } from 'cron';
 import { Decimal } from '@prisma/client/runtime/library';
 import { SetupSheetsConfigDto } from './dto/sheets.dto';
 
 export const SHEETS_SYNC_QUEUE = 'sheets-sync';
 
 @Injectable()
-export class SheetsSyncService {
+export class SheetsSyncService implements OnModuleInit {
   private readonly logger = new Logger(SheetsSyncService.name);
 
   constructor(
     private readonly prisma: PrismaService,
     @InjectQueue(SHEETS_SYNC_QUEUE) private readonly sheetsQueue: Queue,
+    private readonly schedulerRegistry: SchedulerRegistry,
   ) {}
+
+  async onModuleInit() {
+    // Register a cron job for every enabled GoogleSheetsConfig
+    const configs = await this.prisma.client.googleSheetsConfig.findMany({
+      where: { isEnabled: true },
+    });
+
+    for (const config of configs) {
+      this.registerCronJob(config.tenantId, config.syncSchedule, config.id);
+    }
+
+    this.logger.log(`Registered ${configs.length} Sheets sync cron job(s)`);
+  }
+
+  private registerCronJob(tenantId: string, cronExpression: string, configId: string): void {
+    const jobName = `sheets-sync:${tenantId}`;
+
+    // Remove existing job if any
+    try {
+      this.schedulerRegistry.deleteCronJob(jobName);
+    } catch {
+      // Job didn't exist — that's fine
+    }
+
+    const job = new CronJob(cronExpression, async () => {
+      this.logger.log(`Auto-sync triggered for tenant ${tenantId} (cron: ${cronExpression})`);
+      try {
+        await this.sheetsQueue.add(
+          'sync',
+          { tenantId, configId, direction: 'BIDIRECTIONAL' },
+          { attempts: 3, backoff: { type: 'exponential', delay: 5000 } },
+        );
+      } catch (err) {
+        this.logger.error(`Failed to enqueue auto-sync for tenant ${tenantId}: ${String(err)}`);
+      }
+    });
+
+    this.schedulerRegistry.addCronJob(jobName, job as never);
+    job.start();
+    this.logger.log(`Cron job registered: ${jobName} (${cronExpression})`);
+  }
+
+  private removeCronJob(tenantId: string): void {
+    const jobName = `sheets-sync:${tenantId}`;
+    try {
+      this.schedulerRegistry.deleteCronJob(jobName);
+      this.logger.log(`Cron job removed: ${jobName}`);
+    } catch {
+      // Job didn't exist
+    }
+  }
 
   async getConfig(tenantId: string) {
     return this.prisma.client.googleSheetsConfig.findUnique({
@@ -28,7 +83,7 @@ export class SheetsSyncService {
   }
 
   async setupConfig(tenantId: string, dto: SetupSheetsConfigDto) {
-    return this.prisma.client.googleSheetsConfig.upsert({
+    const config = await this.prisma.client.googleSheetsConfig.upsert({
       where: { tenantId },
       create: {
         tenantId,
@@ -46,6 +101,10 @@ export class SheetsSyncService {
         isEnabled: true,
       },
     });
+
+    // Register (or re-register) the cron job with updated schedule
+    this.registerCronJob(tenantId, config.syncSchedule, config.id);
+    return config;
   }
 
   async triggerSync(tenantId: string) {
@@ -66,10 +125,13 @@ export class SheetsSyncService {
   }
 
   async disableConfig(tenantId: string) {
-    return this.prisma.client.googleSheetsConfig.update({
+    const config = await this.prisma.client.googleSheetsConfig.update({
       where: { tenantId },
       data: { isEnabled: false },
     });
+    // Remove the cron job so no further auto-syncs run
+    this.removeCronJob(tenantId);
+    return config;
   }
 
   /**
