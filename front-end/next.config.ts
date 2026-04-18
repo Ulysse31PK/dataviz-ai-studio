@@ -4,6 +4,8 @@ import createNextIntlPlugin from 'next-intl/plugin';
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 const nextConfig: NextConfig = {
+  // Required for Docker multi-stage build (front-end/Dockerfile uses .next/standalone)
+  output: 'standalone',
   async headers() {
     return [
       {

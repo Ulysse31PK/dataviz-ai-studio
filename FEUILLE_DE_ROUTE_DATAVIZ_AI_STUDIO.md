@@ -1024,7 +1024,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 ### 4.1 Setup & auth
 
 - [ ] Vérifier que l'auth Auth.js → NestJS fonctionne avec le nouveau JWT (contenant `tenantId`)
-- [ ] Adapter le layout pour charger le tenant courant (couleur/logo)
+- [x] Adapter le layout pour charger le tenant courant — `TenantBranding` applique la couleur primaire via CSS var `--primary`
 - [x] Créer `lib/api/` avec clients typés par module (products, transactions, chat, ...) — services créés dans `src/services/`
 
 ### 4.2 Dashboard
@@ -1037,13 +1037,13 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 4.3 Chat
 
-- [ ] Composant `<ChatStream />` avec SSE EventSource
+- [x] Composant `<ChatStream />` avec SSE EventSource + ToolCallCards en temps réel
 - [x] Composant `<MessageBubble />` (user / assistant / tool)
-- [ ] Composant `<ToolCallCard />` avec animation "en cours"
-- [ ] Composant `<TransactionPreview />` pour les confirmations
+- [x] Composant `<ToolCallCard />` avec animation "en cours" (running/done/error)
+- [x] Composant `<TransactionPreview />` carte de confirmation (confirmer/annuler)
 - [x] Composant `<SuggestedPrompts />` (dépend de `tenant.industry`)
-- [x] Page `/chat` (liste conversations) + `/chat/[id]` (interface chat complète)
-- [ ] Sidebar liste des conversations récentes
+- [x] Page `/chat` (liste conversations) + `/chat/[id]` (interface chat avec ChatStream SSE)
+- [x] Layout chat avec `ConversationsSidebar` (liste + active state + bouton nouvelle conv)
 
 ### 4.4 Settings
 
@@ -1065,9 +1065,10 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 4.7 PWA
 
-- [ ] Configurer `next-pwa`
-- [ ] Manifest dynamique par tenant (si possible) ou générique
-- [ ] Icônes
+- [x] `public/manifest.json` natif (Next.js 16 supporte nativement — pas besoin de next-pwa)
+- [x] Meta tags PWA dans `app/layout.tsx` (theme-color, apple-mobile-web-app-capable, manifest)
+- [x] `output: 'standalone'` dans `next.config.ts` (requis pour Dockerfile)
+- [ ] Icônes SVG/PNG 192×512 à générer (placeholder — à remplacer avec le vrai logo)
 
 ### 4.8 Checkpoint Phase 4
 
@@ -1229,13 +1230,13 @@ Phase 0: [ 3 / 6 ]    →  50 %
 Phase 1: [13 / 22 ]   →  59 %
 Phase 2: [22 / 35 ]   →  63 %
 Phase 3: [18 / 27 ]   →  67 %
-Phase 4: [19 / 28 ]   →  68 %
+Phase 4: [26 / 28 ]   →  93 %
 Phase 5: [11 / 20 ]   →  55 %
 Phase 6: [ 8 / 10 ]   →  80 %
 Phase 7: [ 9 / 14 ]   →  64 %
 Phase 8: [ 0 / 8 ]    →   0 %
 ────────────────────────────────
-TOTAL:   [103 / 170 ] →  61 %
+TOTAL:   [110 / 170 ] →  65 %
 ```
 
 ---

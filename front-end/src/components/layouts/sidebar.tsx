@@ -47,6 +47,7 @@ const settingsNav: NavItem[] = [
       { href: '/settings', label: 'Profil' },
       { href: '/settings/tenant', label: 'Organisation' },
       { href: '/settings/subscription', label: 'Abonnement' },
+      { href: '/settings/sheets', label: 'Google Sheets' },
     ],
   },
 ];

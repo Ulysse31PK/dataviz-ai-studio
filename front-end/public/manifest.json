@@ -1,0 +1,38 @@
+{
+  "name": "DataViz AI Studio",
+  "short_name": "DataViz",
+  "description": "Assistant IA pour la gestion de votre business",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00c6ff",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "productivity"],
+  "lang": "fr",
+  "shortcuts": [
+    {
+      "name": "Nouveau chat",
+      "url": "/fr/chat",
+      "description": "Démarrer une conversation avec l'IA"
+    },
+    {
+      "name": "Transactions",
+      "url": "/fr/transactions",
+      "description": "Voir les transactions récentes"
+    }
+  ]
+}
