@@ -904,7 +904,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] DTOs Zod : `CreateProductDto`, `UpdateProductDto`, `ProductFilterDto`
 - [x] Endpoints CRUD + `search` (fuzzy insensitive) — import CSV stub à faire
 - [x] Event emitter : émettre `product.low_stock` sur update stock
-- [ ] Tests unitaires (service)
+- [x] Tests unitaires (service) — `products.service.spec.ts` : create, findAll, findOne, update (low_stock event), remove, findByName
 - [ ] Tests E2E critiques (isolation tenant, fuzzy search)
 - [x] Seed : 20 produits de poissonnerie sur tenant "maison-poisson"
 
@@ -936,7 +936,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Endpoint `top-products` avec JOIN + GROUP BY
 - [x] Endpoint `top-customers`
 - [x] Endpoint `stock-alerts`
-- [ ] Tests unitaires
+- [x] Tests unitaires — `analytics.service.spec.ts` : getRevenue, getTopProducts, getTopCustomers, getStockAlerts
 - [ ] Vérifier qu'en prod avec 100k transactions les requêtes restent < 200ms
 
 ### 2.5 ReportsModule
@@ -1228,7 +1228,7 @@ Compteur vivant à mettre à jour par Claude Code après chaque case cochée :
 ```
 Phase 0: [ 3 / 6 ]    →  50 %
 Phase 1: [15 / 22 ]   →  68 %
-Phase 2: [23 / 35 ]   →  66 %
+Phase 2: [25 / 35 ]   →  71 %
 Phase 3: [19 / 27 ]   →  70 %
 Phase 4: [26 / 28 ]   →  93 %
 Phase 5: [18 / 20 ]   →  90 %
@@ -1236,7 +1236,7 @@ Phase 6: [ 9 / 10 ]   →  90 %
 Phase 7: [10 / 14 ]   →  71 %
 Phase 8: [ 0 / 8 ]    →   0 %
 ────────────────────────────────
-TOTAL:   [123 / 170 ] →  72 %
+TOTAL:   [126 / 170 ] →  74 %
 ```
 
 ---
