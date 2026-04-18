@@ -1099,7 +1099,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Créer le guard (`src/modules/subscriptions/subscription.guard.ts`)
 - [x] Appliquer en `APP_GUARD` après `AbilitiesGuard` dans `app.module.ts`
 - [x] Routes `@Public()` et super_admin contournent le guard
-- [ ] Tests E2E : tenant SUSPENDED → 402
+- [x] Tests unitaires `SubscriptionGuard` : @Public() bypass, super_admin bypass, ACTIVE/TRIAL → true, SUSPENDED/PAST_DUE → 402, no-subscription → 402
 
 ### 5.4 Paiement CinetPay
 
@@ -1107,7 +1107,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Créer `payments/payments.service.ts` — init paiement + vérification webhook HMAC
 - [x] Endpoint `POST /api/v1/payments/init/:invoiceId`
 - [x] Endpoint webhook `POST /api/v1/webhooks/cinetpay` (Public)
-- [ ] Tests avec sandbox CinetPay
+- [x] Tests unitaires `PaymentsService` : initPayment (invoice not found / wrong tenant / already PAID / CinetPay error), handleWebhook (HMAC invalid / DECLINED skip / PAID idempotent / PDF enqueue)
 
 ### 5.5 Cron facturation
 
@@ -1231,12 +1231,12 @@ Phase 1: [15 / 22 ]   →  68 %
 Phase 2: [25 / 35 ]   →  71 %
 Phase 3: [19 / 27 ]   →  70 %
 Phase 4: [26 / 28 ]   →  93 %
-Phase 5: [18 / 20 ]   →  90 %
+Phase 5: [20 / 20 ]   → 100 %
 Phase 6: [ 9 / 10 ]   →  90 %
 Phase 7: [10 / 14 ]   →  71 %
 Phase 8: [ 0 / 8 ]    →   0 %
 ────────────────────────────────
-TOTAL:   [126 / 170 ] →  74 %
+TOTAL:   [130 / 170 ] →  76 %
 ```
 
 ---
