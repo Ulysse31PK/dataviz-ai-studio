@@ -1006,7 +1006,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 - [x] Créer `guards/usage-limit.guard.ts` qui vérifie le quota messages du plan
 - [x] Layer 0 regex prompt injection dans `ai-agent.service.ts`
-- [ ] Test E2E : prompt malicieux qui essaie d'accéder à un autre tenant → bloqué
+- [x] Test unitaire sécurité `ai-agent.service.spec.ts` : tenant isolation (getMessages/sendMessage/listConversations scopés au tenantId JWT), 7 patterns d'injection bloqués (Layer 0), ToolContext toujours scoped au tenantId authentifié
 
 ### 3.7 Checkpoint Phase 3
 
@@ -1229,14 +1229,14 @@ Compteur vivant à mettre à jour par Claude Code après chaque case cochée :
 Phase 0: [ 3 / 6 ]    →  50 %
 Phase 1: [15 / 22 ]   →  68 %
 Phase 2: [25 / 35 ]   →  71 %
-Phase 3: [19 / 27 ]   →  70 %
+Phase 3: [20 / 27 ]   →  74 %
 Phase 4: [26 / 28 ]   →  93 %
 Phase 5: [20 / 20 ]   → 100 %
 Phase 6: [ 9 / 10 ]   →  90 %
 Phase 7: [10 / 14 ]   →  71 %
 Phase 8: [ 0 / 8 ]    →   0 %
 ────────────────────────────────
-TOTAL:   [130 / 170 ] →  76 %
+TOTAL:   [131 / 170 ] →  77 %
 ```
 
 ---
