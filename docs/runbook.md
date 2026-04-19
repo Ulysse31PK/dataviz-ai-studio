@@ -94,6 +94,33 @@ psql -h localhost -U postgres -d app -c "SELECT COUNT(*) FROM \"Tenant\";"
 
 ## Maintenance planifiée
 
+### Setup crontab backup (VPS)
+
+Sur le serveur de production, configurer le cron pour les backups quotidiens à 2h UTC :
+
+```bash
+# Sur le VPS, en tant que root ou l'utilisateur docker
+crontab -e
+
+# Ajouter cette ligne :
+0 2 * * * /root/scripts/backup-db.sh >> /var/log/dataviz-backup.log 2>&1
+```
+
+Vérifier que le script est exécutable :
+```bash
+chmod +x /root/scripts/backup-db.sh
+```
+
+Variables d'env requises par le script (à définir dans `/etc/environment` ou via Dokploy) :
+- `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`
+- `MINIO_ENDPOINT`, `MINIO_ACCESS_KEY`, `MINIO_SECRET_KEY`
+
+Vérifier les logs backup :
+```bash
+tail -50 /var/log/dataviz-backup.log
+mc ls myminio/backups/ | sort -k1 -r | head -5
+```
+
 ### Mise à jour des dépendances
 
 ```bash

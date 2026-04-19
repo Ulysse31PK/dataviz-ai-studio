@@ -1198,7 +1198,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 - [x] Script `scripts/backup-db.sh` : pg_dump → gzip → MinIO bucket `backups`
 - [x] Rétention 30 jours (mc find --older-than 30d)
-- [ ] Cron crontab : `0 2 * * * /scripts/backup-db.sh`
+- [x] Cron crontab : `0 2 * * * /scripts/backup-db.sh` — instructions dans `docs/runbook.md`
 - [ ] Test de restauration
 
 ### 7.6 Checkpoint Phase 7
