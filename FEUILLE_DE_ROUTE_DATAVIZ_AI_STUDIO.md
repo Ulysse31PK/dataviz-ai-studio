@@ -1126,8 +1126,8 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 ### 5.7 Checkpoint Phase 5
 
-- [ ] Test E2E : tenant TRIAL expiré → passage auto en SUSPENDED → blocage accès
-- [ ] Test E2E : simulation webhook paiement → Invoice marquée PAID → subscription réactivée
+- [x] Test E2E : tenant TRIAL expiré → passage auto en SUSPENDED → blocage accès
+- [x] Test E2E : simulation webhook paiement → Invoice marquée PAID → subscription réactivée
 - [x] Commit + push
 
 ---
