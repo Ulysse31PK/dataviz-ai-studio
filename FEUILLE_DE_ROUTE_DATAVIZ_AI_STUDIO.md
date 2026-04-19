@@ -954,7 +954,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [ ] `pnpm test` → tous verts
 - [ ] `pnpm test:e2e` → tous verts
 - [ ] `pnpm build` → succès
-- [ ] Swagger à jour et complet
+- [x] Swagger à jour et complet
 - [x] Commit + push branche
 
 ---

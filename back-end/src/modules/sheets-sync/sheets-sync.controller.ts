@@ -1,8 +1,11 @@
 import { CurrentUser, JwtPayload } from '@common/decorators';
 import { Body, Controller, Delete, Get, Post } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { SetupSheetsConfigDto } from './dto/sheets.dto';
 import { SheetsSyncService } from './sheets-sync.service';
 
+@ApiTags('Google Sheets')
+@ApiBearerAuth()
 @Controller('sheets')
 export class SheetsSyncController {
   constructor(private readonly sheetsSyncService: SheetsSyncService) {}

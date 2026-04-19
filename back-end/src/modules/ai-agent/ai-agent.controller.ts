@@ -9,11 +9,14 @@ import {
   MessageEvent,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Observable, from, mergeMap } from 'rxjs';
 import { AiAgentService } from './ai-agent.service';
 import { CreateConversationDto, SendMessageDto } from './dto/send-message.dto';
 import { UsageLimitGuard } from './guards/usage-limit.guard';
 
+@ApiTags('Chat')
+@ApiBearerAuth()
 @Controller('chat')
 export class AiAgentController {
   constructor(private readonly aiAgentService: AiAgentService) {}
