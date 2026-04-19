@@ -946,7 +946,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 - [x] Template PDF basique (header tenant + tableau transactions + totaux)
 - [x] Upload MinIO + URL signée 24h (via `storage.upload` + `storage.getSignedUrl`)
 - [x] WebSocket push `report.ready` — `ReportsProcessor` émet `emitToRoom(tenant:{id}, 'report.ready', ...)` via `GatewayService`
-- [ ] Tests : génération PDF passe bien, URL accessible
+- [x] Tests : génération PDF passe bien, URL accessible
 
 ### 2.6 Checkpoint Phase 2
 
