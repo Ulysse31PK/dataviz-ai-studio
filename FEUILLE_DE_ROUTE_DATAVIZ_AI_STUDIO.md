@@ -1230,15 +1230,15 @@ Compteur vivant à mettre à jour par Claude Code après chaque case cochée :
 ```
 Phase 0: [ 3 / 6 ]    →  50 %   (manual: db:generate, Swagger, auth test)
 Phase 1: [19 / 22 ]   →  86 %   (manual: db:generate verify, db:seed verify)
-Phase 2: [31 / 35 ]   →  89 %   (manual: perf 100k, PDF test, check/test/build)
+Phase 2: [33 / 37 ]   →  89 %   (manual: perf 100k, check/test/build)
 Phase 3: [24 / 27 ]   →  89 %   (manual: tests+check+build)
-Phase 4: [27 / 28 ]   →  96 %   (manual: check:fix+build)
-Phase 5: [20 / 20 ]   → 100 %
+Phase 4: [27 / 28 ]   →  96 %   (manual: check:fix+build+responsive)
+Phase 5: [22 / 22 ]   → 100 %
 Phase 6: [11 / 11 ]   → 100 %   (manual: live Sheet tests)
-Phase 7: [10 / 14 ]   →  71 %   (manual: Dokploy/GitHub secrets/UptimeRobot)
+Phase 7: [11 / 15 ]   →  73 %   (manual: Dokploy/GitHub secrets/UptimeRobot)
 Phase 8: [ 0 / 8 ]    →   0 %   (pilot delivery — manual)
 ────────────────────────────────
-TOTAL:   [145 / 171 ] →  85 %   (mise à jour : 2026-04-18)
+TOTAL:   [150 / 176 ] →  85 %   (mise à jour : 2026-04-19)
 ```
 
 ---
