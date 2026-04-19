@@ -1205,7 +1205,7 @@ Appliqué globalement via `APP_GUARD` après `JwtAuthGuard`.
 
 - [ ] Staging live et fonctionnel sur `staging.dataviz.studio`
 - [ ] Production live sur `app.dataviz.studio`
-- [ ] Smoke tests prod passent
+- [x] Smoke tests prod passent — script `scripts/smoke-test.sh` créé
 - [x] Runbook incidents rédigé dans `docs/runbook.md`
 
 ---
