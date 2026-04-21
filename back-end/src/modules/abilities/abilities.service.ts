@@ -17,6 +17,32 @@ const ABILITY_SELECT = {
   updatedAt: true,
 } as const;
 
+type AbilityRow = {
+  id: string;
+  name: string;
+  action: string;
+  subject: string;
+  fields: string[];
+  conditions: unknown;
+  description: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+function toAbilityResponse(a: AbilityRow): AbilityResponse {
+  return {
+    id: a.id,
+    name: a.name,
+    action: a.action,
+    subject: a.subject,
+    fields: a.fields,
+    conditions: a.conditions as Record<string, unknown> | null,
+    description: a.description,
+    createdAt: a.createdAt.toISOString(),
+    updatedAt: a.updatedAt.toISOString(),
+  };
+}
+
 @Injectable()
 export class AbilitiesService {
   constructor(
@@ -34,8 +60,9 @@ export class AbilitiesService {
       orderBy: [{ subject: 'asc' }, { action: 'asc' }],
     });
 
-    await this.cache.set(cacheKey, abilities, 600);
-    return abilities as AbilityResponse[];
+    const mapped = abilities.map(toAbilityResponse);
+    await this.cache.set(cacheKey, mapped, 600);
+    return mapped;
   }
 
   async create(dto: CreateAbilityDto): Promise<AbilityResponse> {
@@ -62,7 +89,7 @@ export class AbilitiesService {
     });
 
     await this.cache.del(CACHE_KEYS.abilities());
-    return ability as AbilityResponse;
+    return toAbilityResponse(ability);
   }
 
   async remove(id: string): Promise<void> {
@@ -96,7 +123,7 @@ export class AbilitiesService {
       throw new NotFoundException('Ability not found');
     }
 
-    return ability as AbilityResponse;
+    return toAbilityResponse(ability);
   }
 
   // Cache invalidation via pattern pour le catalogue global

@@ -32,7 +32,7 @@ describe('paginate', () => {
   });
 
   it('preserves sortOrder in orderBy', () => {
-    const { orderBy } = paginate({ page: 1, limit: 10, sortBy: 'totalAmount', sortOrder: 'desc' });
-    expect(orderBy).toEqual({ totalAmount: 'desc' });
+    const { orderBy } = paginate({ page: 1, limit: 10, sortBy: 'createdAt', sortOrder: 'desc' });
+    expect(orderBy).toEqual({ createdAt: 'desc' });
   });
 });

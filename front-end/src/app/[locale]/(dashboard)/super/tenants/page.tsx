@@ -44,7 +44,7 @@ const columns: ColumnDef<Tenant>[] = [
   {
     accessorKey: 'industry',
     header: 'Secteur',
-    cell: ({ row }) => INDUSTRY_LABEL[row.getValue('industry')] ?? row.getValue('industry'),
+    cell: ({ row }) => INDUSTRY_LABEL[row.getValue('industry') as string] ?? row.getValue('industry'),
   },
   {
     accessorKey: 'currency',

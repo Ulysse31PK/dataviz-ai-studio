@@ -32,8 +32,8 @@ const BASE_USER = {
   userRoles: [{ role: { name: 'user' } }],
 };
 
-const CALLER_USER = { sub: 'user-id', email: 'test@example.com', roles: ['user'] };
-const CALLER_ADMIN = { sub: 'admin-id', email: 'admin@example.com', roles: ['admin'] };
+const CALLER_USER = { sub: 'user-id', email: 'test@example.com', roles: ['user'], tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' };
+const CALLER_ADMIN = { sub: 'admin-id', email: 'admin@example.com', roles: ['admin'], tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' };
 
 describe('UsersService', () => {
   let service: UsersService;
@@ -103,7 +103,7 @@ describe('UsersService', () => {
     });
 
     it('should throw ForbiddenException for non-owner non-admin', async () => {
-      const otherCaller = { sub: 'other-id', email: 'other@example.com', roles: ['user'] };
+      const otherCaller = { sub: 'other-id', email: 'other@example.com', roles: ['user'], tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' };
       await expect(service.findOne('user-id', otherCaller)).rejects.toThrow(ForbiddenException);
     });
 
@@ -134,6 +134,7 @@ describe('UsersService', () => {
       password: 'StrongPass1!',
       name: 'New User',
       roleIds: [],
+      tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
     };
 
     it('should create a new user', async () => {
@@ -174,7 +175,7 @@ describe('UsersService', () => {
     });
 
     it('should throw ForbiddenException when non-owner tries to update', async () => {
-      const otherCaller = { sub: 'other-id', email: 'other@example.com', roles: ['user'] };
+      const otherCaller = { sub: 'other-id', email: 'other@example.com', roles: ['user'], tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' };
       await expect(service.update('user-id', { name: 'x' }, otherCaller)).rejects.toThrow(
         ForbiddenException,
       );

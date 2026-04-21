@@ -154,7 +154,7 @@ describe('PaymentsService', () => {
         subscription: { id: SUB_ID, tenantId: TENANT_ID },
       } as never);
       // Mock $transaction
-      prisma.client.$transaction.mockImplementationOnce(async (ops) => {
+      prisma.client.$transaction.mockImplementationOnce(async (ops: any) => {
         if (Array.isArray(ops)) return Promise.all(ops);
         return ops(prisma.client as never);
       });
@@ -223,7 +223,7 @@ describe('PaymentsService', () => {
         ...baseInvoice,
         subscription: { id: SUB_ID, tenantId: TENANT_ID },
       } as never);
-      prisma.client.$transaction.mockImplementationOnce(async (ops) => {
+      prisma.client.$transaction.mockImplementationOnce(async (ops: any) => {
         if (Array.isArray(ops)) return Promise.all(ops);
         return ops(prisma.client as never);
       });

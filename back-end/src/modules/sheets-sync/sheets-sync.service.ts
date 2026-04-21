@@ -10,7 +10,7 @@ import { InjectQueue } from '@nestjs/bullmq';
 import { SchedulerRegistry } from '@nestjs/schedule';
 import { Queue } from 'bullmq';
 import { CronJob } from 'cron';
-import { Decimal } from '@prisma/client/runtime/library';
+import { Decimal, type InputJsonValue } from '@prisma/client/runtime/client';
 import { SetupSheetsConfigDto } from './dto/sheets.dto';
 
 export const SHEETS_SYNC_QUEUE = 'sheets-sync';
@@ -90,14 +90,14 @@ export class SheetsSyncService implements OnModuleInit {
         spreadsheetId: dto.spreadsheetId,
         syncDirection: dto.syncDirection,
         syncSchedule: dto.syncSchedule,
-        mappings: dto.mappings,
+        mappings: dto.mappings as unknown as InputJsonValue,
         isEnabled: true,
       },
       update: {
         spreadsheetId: dto.spreadsheetId,
         syncDirection: dto.syncDirection,
         syncSchedule: dto.syncSchedule,
-        mappings: dto.mappings,
+        mappings: dto.mappings as unknown as InputJsonValue,
         isEnabled: true,
       },
     });

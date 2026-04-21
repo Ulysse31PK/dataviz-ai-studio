@@ -62,7 +62,7 @@ export const createTransactionTool: ClaudeTool<z.infer<typeof inputSchema>> = {
         customerId: input.customerId,
         items: input.items,
         paymentMethod: input.paymentMethod,
-        occurredAt: input.occurredAt ? new Date(input.occurredAt) : undefined,
+        occurredAt: input.occurredAt,
       },
       mockUser,
       { fromAgent: true, conversationId: ctx.conversationId },

@@ -271,8 +271,8 @@ export class RolesService {
       description: role.description,
       isSystem: role.isSystem,
       abilities: role.roleAbilities.map((ra) => ra.ability),
-      createdAt: role.createdAt,
-      updatedAt: role.updatedAt,
+      createdAt: role.createdAt.toISOString(),
+      updatedAt: role.updatedAt.toISOString(),
     };
   }
 

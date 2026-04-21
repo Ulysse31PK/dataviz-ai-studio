@@ -223,9 +223,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     async session({ session, token }) {
       // Cast via unknown to bypass AdapterUser constraint — our session type is fully augmented
       session.user = token.user as unknown as typeof session.user;
-      // _accessToken is server-internal only — consumed by /api/proxy, never read by client components.
-      (session as unknown as Record<string, unknown>)._accessToken =
-        token.accessToken;
+      // Exposed for WebSocket connections (socket.io-client can't use the /api/proxy).
+      // The /api/proxy route also reads token.accessToken directly from the JWT, not from here.
+      session.accessToken = token.accessToken as string;
       if (token.error) {
         session.error = token.error as "RefreshTokenExpired";
       }

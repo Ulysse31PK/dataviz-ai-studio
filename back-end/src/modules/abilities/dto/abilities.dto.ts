@@ -22,8 +22,8 @@ export const abilityResponseSchema = z.object({
   fields: z.array(z.string()),
   conditions: z.record(z.string(), z.unknown()).nullable(),
   description: z.string().nullable(),
-  createdAt: z.date(),
-  updatedAt: z.date(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
 });
 
 export type AbilityResponse = z.infer<typeof abilityResponseSchema>;

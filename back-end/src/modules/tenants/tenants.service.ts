@@ -147,8 +147,11 @@ export class TenantsService {
     const now = new Date();
     const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    const startOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+
     const records = await this.prisma.client.usageRecord.findMany({
-      where: { month: monthKey },
+      where: { period: { gte: startOfMonth, lt: startOfNextMonth } },
       include: {
         subscription: {
           include: { tenant: { select: { name: true } } },
@@ -161,7 +164,7 @@ export class TenantsService {
       tenantId: r.subscription.tenantId,
       tenantName: r.subscription.tenant?.name ?? '—',
       plan: r.subscription.plan,
-      month: r.month,
+      month: r.period instanceof Date ? r.period.toISOString().slice(0, 7) : monthKey,
       messageCount: r.messageCount,
     }));
   }

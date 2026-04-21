@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+/** Zod v4: treat empty string as undefined so optional env vars don't fail min() checks */
+const optStr = (schema: z.ZodString) =>
+  z.preprocess((val) => (val === '' ? undefined : val), schema.optional());
+
 export const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   APP_NAME: z.string().min(1).default('App'),
@@ -59,22 +63,22 @@ export const envSchema = z.object({
     }),
   SEED_ADMIN_NAME: z.string().default('Super Admin'),
 
-  ANTHROPIC_API_KEY: z.string().min(1).optional(),
+  ANTHROPIC_API_KEY: optStr(z.string().min(1)),
   ANTHROPIC_MODEL: z.string().default('claude-sonnet-4-6'),
   ANTHROPIC_MAX_TOKENS: z.coerce.number().default(4096),
 
   // CinetPay payment gateway (optional — only required in prod with billing)
-  CINETPAY_API_KEY: z.string().min(1).optional(),
-  CINETPAY_SITE_ID: z.string().min(1).optional(),
-  CINETPAY_SECRET: z.string().min(1).optional(),
-  CINETPAY_NOTIFY_URL: z.string().url().optional(),
+  CINETPAY_API_KEY: optStr(z.string().min(1)),
+  CINETPAY_SITE_ID: optStr(z.string().min(1)),
+  CINETPAY_SECRET: optStr(z.string().min(1)),
+  CINETPAY_NOTIFY_URL: z.preprocess((val) => (val === '' ? undefined : val), z.string().url().optional()),
 
   // Google Sheets sync (optional)
-  GOOGLE_SERVICE_ACCOUNT_EMAIL: z.string().email().optional(),
-  GOOGLE_PRIVATE_KEY: z.string().min(1).optional(),
+  GOOGLE_SERVICE_ACCOUNT_EMAIL: z.preprocess((val) => (val === '' ? undefined : val), z.string().email().optional()),
+  GOOGLE_PRIVATE_KEY: optStr(z.string().min(1)),
 
   FRONTEND_URL: z.string().url().default('http://localhost:3000'),
-  HEALTH_TOKEN: z.string().min(1).optional(),
+  HEALTH_TOKEN: optStr(z.string().min(1)),
 
   ALLOWED_ORIGINS: z
     .string()

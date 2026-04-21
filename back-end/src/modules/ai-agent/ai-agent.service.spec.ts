@@ -208,9 +208,9 @@ describe('AiAgentService — tenant isolation & security', () => {
 
       const result = await service.sendMessage(CONV_A, 'Bonjour', userA);
 
-      // The result should be the assistant's text
-      expect(typeof result).toBe('string');
-      expect(result).toContain('Bonjour');
+      // The result should be an object with a response text field
+      expect(typeof result).toBe('object');
+      expect(result.response).toContain('Bonjour');
 
       // Claude was called once (end_turn stops the loop)
       expect(claude.createMessage).toHaveBeenCalledTimes(1);

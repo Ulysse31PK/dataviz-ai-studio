@@ -3,8 +3,8 @@ import type { User } from './auth.types';
 declare module 'next-auth' {
   interface Session {
     user: User;
-    // accessToken is intentionally absent — use /api/proxy for authenticated requests.
-    // Token injection is handled server-side to prevent client-side exposure.
+    /** Access token — exposed for WebSocket connections (socket.io can't use the /api/proxy). */
+    accessToken?: string;
     error?: 'RefreshTokenExpired';
   }
 }

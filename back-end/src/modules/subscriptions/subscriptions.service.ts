@@ -42,7 +42,7 @@ export class SubscriptionsService {
     if (!sub) throw new NotFoundException('No subscription found for this tenant');
 
     const usage = await this.prisma.client.usageRecord.findFirst({
-      where: { subscriptionId: sub.id, month: monthKey },
+      where: { subscriptionId: sub.id, period: monthKey },
     });
 
     const limits: Record<string, number> = {
@@ -107,7 +107,7 @@ export class SubscriptionsService {
     const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 
     const records = await this.prisma.client.usageRecord.findMany({
-      where: { month: monthKey },
+      where: { period: monthKey },
       include: {
         subscription: {
           include: { tenant: { select: { name: true } } },
@@ -120,7 +120,7 @@ export class SubscriptionsService {
       tenantId: r.subscription.tenantId,
       tenantName: r.subscription.tenant?.name ?? '—',
       plan: r.subscription.plan,
-      month: r.month,
+      month: r.period,
       messageCount: r.messageCount,
     }));
   }
@@ -181,7 +181,7 @@ export class SubscriptionsService {
           include: {
             users: {
               where: {
-                roles: {
+                userRoles: {
                   some: {
                     role: { name: { in: ['admin', 'super_admin'] } },
                   },

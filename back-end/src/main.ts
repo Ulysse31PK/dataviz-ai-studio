@@ -14,7 +14,9 @@ import { AppModule } from './app.module';
  */
 async function initSentry(dsn: string): Promise<void> {
   try {
-    const Sentry = await import('@sentry/nestjs');
+    // Dynamic require bypasses TS module resolution so the build succeeds without @sentry/nestjs installed.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const Sentry = require('@sentry/nestjs') as { init: (opts: Record<string, unknown>) => void };
     Sentry.init({
       dsn,
       environment: process.env['NODE_ENV'] ?? 'development',

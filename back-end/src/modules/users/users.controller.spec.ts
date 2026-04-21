@@ -25,6 +25,7 @@ const mockCaller: JwtPayload = {
   sub: 'caller-uuid-123',
   email: 'caller@example.com',
   roles: ['admin'],
+  tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
 };
 
 describe('UsersController', () => {
@@ -77,6 +78,7 @@ describe('UsersController', () => {
         password: 'Password1!',
         name: 'New User',
         roleIds: [],
+        tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
       };
       const expected = { id: 'new-uuid', ...dto };
       mockUsersService.create.mockResolvedValue(expected);
@@ -159,9 +161,9 @@ describe('UsersController', () => {
       mockRolesService.assignRolesToUser.mockResolvedValue(undefined);
       mockRolesService.getUserRoles.mockResolvedValue(updatedRoles);
 
-      const result = await controller.assignRoles(id, dto);
+      const result = await controller.assignRoles(id, dto, mockCaller);
 
-      expect(mockRolesService.assignRolesToUser).toHaveBeenCalledWith(id, dto.roleIds);
+      expect(mockRolesService.assignRolesToUser).toHaveBeenCalledWith(id, dto.roleIds, mockCaller.roles);
       expect(mockRolesService.getUserRoles).toHaveBeenCalledWith(id);
       expect(result).toEqual(updatedRoles);
     });

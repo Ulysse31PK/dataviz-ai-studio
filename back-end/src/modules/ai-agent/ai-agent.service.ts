@@ -7,7 +7,8 @@ import { ReportsService } from '@modules/reports/reports.service';
 import { TransactionsService } from '@modules/transactions/transactions.service';
 import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import Anthropic from '@anthropic-ai/sdk';
-import { Decimal } from '@prism/runtime/library';
+import { Prisma } from '@prism';
+import { Decimal } from '@prisma/client/runtime/client';
 import { ClaudeClient } from './claude.client';
 import { estimateCost } from './pricing';
 import { buildSystemPrompt, detectPromptInjection } from './prompts/system-prompt.builder';
@@ -148,7 +149,7 @@ export class AiAgentService {
             conversationId,
             role: 'ASSISTANT',
             content: assistantContent,
-            toolCalls: response.content.filter((b) => b.type === 'tool_use') as unknown as Anthropic.ToolUseBlock[],
+            toolCalls: response.content.filter((b) => b.type === 'tool_use') as unknown as Prisma.InputJsonValue,
             inputTokens: response.usage.input_tokens,
             outputTokens: response.usage.output_tokens,
             model: this.claude.model,

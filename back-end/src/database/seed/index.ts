@@ -43,7 +43,7 @@ async function main() {
 
   // Tenant must exist before users (tenantId FK)
   const defaultTenantId = await seedDefaultTenant();
-  await seedUsers();
+  await seedUsers(defaultTenantId);
   await backfillUserTenants(defaultTenantId);
   await seedMaisonPoisson();
 

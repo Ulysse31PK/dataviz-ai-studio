@@ -197,6 +197,10 @@ describe('RolesService', () => {
         deleteMany: mockDeleteMany,
         createMany: mockCreateMany,
       };
+      // Make $transaction execute the callback with prisma.client as the tx proxy
+      (prisma.client.$transaction as jest.Mock).mockImplementation(
+        (cb: (tx: unknown) => Promise<unknown>) => cb(prisma.client),
+      );
       cache.del.mockResolvedValue(undefined);
 
       const result = await service.assignAbilities('role-id', { abilityIds });
@@ -221,6 +225,10 @@ describe('RolesService', () => {
       (prisma.client as unknown as Record<string, unknown>).roleAbility = {
         deleteMany: mockDeleteMany,
       };
+      // Make $transaction execute the callback with prisma.client as the tx proxy
+      (prisma.client.$transaction as jest.Mock).mockImplementation(
+        (cb: (tx: unknown) => Promise<unknown>) => cb(prisma.client),
+      );
       cache.del.mockResolvedValue(undefined);
 
       const result = await service.assignAbilities('role-id', { abilityIds: [] });

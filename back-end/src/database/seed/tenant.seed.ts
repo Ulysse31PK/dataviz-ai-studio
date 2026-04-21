@@ -92,14 +92,7 @@ export async function seedMaisonPoisson(): Promise<void> {
   });
 }
 
-/** Backfill: assigne le tenant par défaut aux users sans tenantId. */
-export async function backfillUserTenants(defaultTenantId: string): Promise<void> {
-  const result = await prisma.user.updateMany({
-    where: { tenantId: null },
-    data: { tenantId: defaultTenantId },
-  });
-
-  if (result.count > 0) {
-    console.log(`  ✓ Backfilled ${result.count} user(s) with default tenantId`);
-  }
+/** Backfill: no-op — tenantId is non-nullable in the current schema, all users are created with a tenantId. */
+export async function backfillUserTenants(_defaultTenantId: string): Promise<void> {
+  // tenantId is required (non-nullable), nothing to backfill
 }

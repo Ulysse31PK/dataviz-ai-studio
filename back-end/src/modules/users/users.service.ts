@@ -47,8 +47,8 @@ function toUserResponse(user: {
     name: user.name,
     avatar: user.avatar,
     roles: user.userRoles.map((ur) => ur.role.name),
-    createdAt: user.createdAt,
-    updatedAt: user.updatedAt,
+    createdAt: user.createdAt.toISOString(),
+    updatedAt: user.updatedAt.toISOString(),
   };
 }
 
@@ -125,6 +125,7 @@ export class UsersService {
         email: dto.email,
         password: hashedPassword,
         name: dto.name,
+        tenantId: dto.tenantId,
         ...(dto.roleIds &&
           dto.roleIds.length > 0 && {
             userRoles: {
@@ -198,9 +199,9 @@ export class UsersService {
         name: user.name,
         avatar: user.avatar,
         roles: user.userRoles.map((ur) => ur.role.name),
-        createdAt: user.createdAt,
-        updatedAt: user.updatedAt,
-        lastLoginAt: user.lastLoginAt,
+        createdAt: user.createdAt.toISOString(),
+        updatedAt: user.updatedAt.toISOString(),
+        lastLoginAt: user.lastLoginAt?.toISOString() ?? null,
       },
     };
   }

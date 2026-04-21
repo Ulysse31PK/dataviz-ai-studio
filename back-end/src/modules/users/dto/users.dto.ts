@@ -6,6 +6,7 @@ export const createUserSchema = z.object({
   email: z.string().email(),
   password: passwordSchema,
   name: z.string().min(1).max(100),
+  tenantId: z.string().uuid(),
   roleIds: z.array(z.string().uuid()).optional().default([]),
 });
 
@@ -30,8 +31,8 @@ export const userResponseSchema = z.object({
   name: z.string(),
   avatar: z.string().nullable(),
   roles: z.array(z.string()),
-  createdAt: z.date(),
-  updatedAt: z.date(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
 });
 
 export type UserResponse = z.infer<typeof userResponseSchema>;

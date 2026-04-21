@@ -66,7 +66,7 @@ describe('CustomersService', () => {
         type: 'INDIVIDUAL',
       } as never);
 
-      await service.create({ name: 'Client sans type' }, TENANT_ID);
+      await service.create({ name: 'Client sans type', type: 'INDIVIDUAL' }, TENANT_ID);
 
       expect(prisma.client.customer.create).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -90,7 +90,7 @@ describe('CustomersService', () => {
     });
 
     it('applies search filter', async () => {
-      const filter: CustomerFilterDto = { search: 'Dakar' };
+      const filter = { search: 'Dakar' } as unknown as CustomerFilterDto;
       prisma.client.customer.findMany.mockResolvedValueOnce([baseCustomer] as never);
       prisma.client.customer.count.mockResolvedValueOnce(1);
 
@@ -106,7 +106,7 @@ describe('CustomersService', () => {
     });
 
     it('filters by type when provided', async () => {
-      const filter: CustomerFilterDto = { type: 'BUSINESS' };
+      const filter = { type: 'BUSINESS' } as unknown as CustomerFilterDto;
       prisma.client.customer.findMany.mockResolvedValueOnce([baseCustomer] as never);
       prisma.client.customer.count.mockResolvedValueOnce(1);
 

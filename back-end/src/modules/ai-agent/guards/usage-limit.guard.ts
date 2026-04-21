@@ -3,8 +3,9 @@ import { PrismaService } from '@database/prisma.service';
 import {
   CanActivate,
   ExecutionContext,
+  HttpException,
+  HttpStatus,
   Injectable,
-  PaymentRequiredException,
 } from '@nestjs/common';
 
 const PLAN_LIMITS: Record<string, number> = {
@@ -47,8 +48,9 @@ export class UsageLimitGuard implements CanActivate {
     });
 
     if (usage && usage.messageCount >= limit) {
-      throw new PaymentRequiredException(
+      throw new HttpException(
         `Monthly message limit reached (${limit} messages). Upgrade your plan to continue.`,
+        HttpStatus.PAYMENT_REQUIRED,
       );
     }
 

@@ -2,7 +2,7 @@ import { PrismaService } from '@database/prisma.service';
 import { NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Test, TestingModule } from '@nestjs/testing';
-import { Decimal } from '@prism/runtime/library';
+import { Decimal } from '@prisma/client/runtime/client';
 import { DeepMockProxy, mockDeep } from 'jest-mock-extended';
 import { CreateProductDto, ProductFilterDto, UpdateProductDto } from './dto/product.dto';
 import { ProductsService } from './products.service';
@@ -99,7 +99,7 @@ describe('ProductsService', () => {
     });
 
     it('applies search filter case-insensitively', async () => {
-      const filter: ProductFilterDto = { search: 'Thiof' };
+      const filter = { search: 'Thiof' } as unknown as ProductFilterDto;
       prisma.client.product.findMany.mockResolvedValueOnce([baseProduct] as never);
       prisma.client.product.count.mockResolvedValueOnce(1);
 

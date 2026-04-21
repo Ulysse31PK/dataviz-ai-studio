@@ -2,7 +2,7 @@ import { PrismaService } from '@database/prisma.service';
 import { NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Test, TestingModule } from '@nestjs/testing';
-import { Decimal } from '@prism/runtime/library';
+import { Decimal } from '@prisma/client/runtime/client';
 import { DeepMockProxy, mockDeep } from 'jest-mock-extended';
 import { CreateTransactionDto } from './dto/transaction.dto';
 import { TransactionsService } from './transactions.service';
@@ -50,7 +50,7 @@ describe('TransactionsService', () => {
     };
 
     it('throws NotFoundException if product does not exist', async () => {
-      prisma.client.$transaction.mockImplementation(async (fn) => {
+      (prisma.client.$transaction as any).mockImplementation(async (fn: (tx: any) => Promise<any>) => {
         const tx = {
           product: { findFirst: jest.fn().mockResolvedValue(null) },
           transaction: { findFirst: jest.fn().mockResolvedValue(null) },
@@ -65,7 +65,7 @@ describe('TransactionsService', () => {
     it('throws UnprocessableEntityException for insufficient stock', async () => {
       const lowStockProduct = { ...mockProduct, stock: new Decimal(3) };
 
-      prisma.client.$transaction.mockImplementation(async (fn) => {
+      (prisma.client.$transaction as any).mockImplementation(async (fn: (tx: any) => Promise<any>) => {
         const tx = {
           product: { findFirst: jest.fn().mockResolvedValue(lowStockProduct) },
           transaction: { findFirst: jest.fn().mockResolvedValue(null) },
@@ -87,7 +87,7 @@ describe('TransactionsService', () => {
         items: [],
       };
 
-      prisma.client.$transaction.mockImplementation(async (fn) => {
+      (prisma.client.$transaction as any).mockImplementation(async (fn: (tx: any) => Promise<any>) => {
         const tx = {
           product: {
             findFirst: jest.fn().mockResolvedValue(mockProduct),
@@ -123,7 +123,7 @@ describe('TransactionsService', () => {
         items: [],
       };
 
-      prisma.client.$transaction.mockImplementation(async (fn) => {
+      (prisma.client.$transaction as any).mockImplementation(async (fn: (tx: any) => Promise<any>) => {
         const tx = {
           product: {
             findFirst: jest.fn().mockResolvedValue(mockProduct),

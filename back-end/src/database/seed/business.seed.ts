@@ -1,4 +1,4 @@
-import { Decimal } from '@prisma/client/runtime/library';
+import { Decimal } from '@prisma/client/runtime/client';
 import { prisma } from './prisma-client';
 
 /** Seed 20 produits de poissonnerie pour "maison-poisson". */

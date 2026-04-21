@@ -1,6 +1,6 @@
 import './globals.css';
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 
 export const metadata: Metadata = {
   title: {
@@ -15,12 +15,13 @@ export const metadata: Metadata = {
     title: 'DataViz',
   },
   formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
   themeColor: '#00c6ff',
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
-  },
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
 };
 
 // Root layout — locale layout ([locale]/layout.tsx) sets the actual lang + providers.

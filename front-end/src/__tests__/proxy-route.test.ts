@@ -77,7 +77,7 @@ describe('GET /api/proxy/[...path]', () => {
   })
 
   it('retourne 403 si le premier segment n\'est pas dans ALLOWED_PREFIXES', async () => {
-    mockAuth.mockResolvedValue({ user: {}, _accessToken: 'tok' } as unknown as Awaited<ReturnType<typeof auth>>)
+    mockAuth.mockResolvedValue({ user: {}, accessToken: 'tok' } as unknown as Awaited<ReturnType<typeof auth>>)
     const request = makeRequest('GET', 'http://localhost:3000/api/proxy/admin-panel/secret')
     const response = await callHandler(request, ['admin-panel', 'secret'])
     expect(response.status).toBe(403)
@@ -87,7 +87,7 @@ describe('GET /api/proxy/[...path]', () => {
   })
 
   it('retourne 403 si le chemin est vide', async () => {
-    mockAuth.mockResolvedValue({ user: {}, _accessToken: 'tok' } as unknown as Awaited<ReturnType<typeof auth>>)
+    mockAuth.mockResolvedValue({ user: {}, accessToken: 'tok' } as unknown as Awaited<ReturnType<typeof auth>>)
     const request = makeRequest('GET', 'http://localhost:3000/api/proxy/')
     const response = await callHandler(request, [])
     expect(response.status).toBe(403)
@@ -106,7 +106,7 @@ describe('GET /api/proxy/[...path]', () => {
   })
 
   it('transmet X-Correlation-Id existant et proxifie vers le backend', async () => {
-    mockAuth.mockResolvedValue({ user: {}, _accessToken: 'my-token' } as unknown as Awaited<ReturnType<typeof auth>>)
+    mockAuth.mockResolvedValue({ user: {}, accessToken: 'my-token' } as unknown as Awaited<ReturnType<typeof auth>>)
 
     const backendResponse = { success: true, data: [] }
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
@@ -130,7 +130,7 @@ describe('GET /api/proxy/[...path]', () => {
   })
 
   it('génère un X-Correlation-Id si absent (UUID valide)', async () => {
-    mockAuth.mockResolvedValue({ user: {}, _accessToken: 'my-token' } as unknown as Awaited<ReturnType<typeof auth>>)
+    mockAuth.mockResolvedValue({ user: {}, accessToken: 'my-token' } as unknown as Awaited<ReturnType<typeof auth>>)
 
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
       json: async () => ({ success: true }),
@@ -154,7 +154,7 @@ describe('GET /api/proxy/[...path]', () => {
     const allowedPrefixes = ['auth', 'users', 'roles', 'abilities', 'storage', 'health']
 
     for (const prefix of allowedPrefixes) {
-      mockAuth.mockResolvedValue({ user: {}, _accessToken: 'tok' } as unknown as Awaited<ReturnType<typeof auth>>)
+      mockAuth.mockResolvedValue({ user: {}, accessToken: 'tok' } as unknown as Awaited<ReturnType<typeof auth>>)
 
       vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
         json: async () => ({ success: true }),

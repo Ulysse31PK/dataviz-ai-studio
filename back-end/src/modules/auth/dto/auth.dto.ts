@@ -21,6 +21,7 @@ export const registerSchema = z.object({
   email: z.string().email(),
   password: passwordSchema,
   name: z.string().min(1).max(100),
+  tenantId: z.string().uuid(),
 });
 
 export class RegisterDto extends createZodDto(registerSchema) {}

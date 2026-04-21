@@ -7,12 +7,12 @@ import { searchProductTool } from './search-product.tool';
 import { ClaudeTool } from './tool.types';
 
 export const ALL_TOOLS: ClaudeTool[] = [
-  searchProductTool,
-  searchCustomerTool,
-  createTransactionTool,
-  queryTransactionsTool,
-  getAnalyticsTool,
-  generateReportTool,
+  searchProductTool as ClaudeTool,
+  searchCustomerTool as ClaudeTool,
+  createTransactionTool as ClaudeTool,
+  queryTransactionsTool as ClaudeTool,
+  getAnalyticsTool as ClaudeTool,
+  generateReportTool as ClaudeTool,
 ];
 
 export function getToolByName(name: string): ClaudeTool | undefined {

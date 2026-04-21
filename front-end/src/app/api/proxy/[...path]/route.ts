@@ -4,7 +4,11 @@ import { randomUUID } from 'crypto';
 import type { NextRequest } from 'next/server';
 
 // Segments de premier niveau autorisés à être proxifiés vers le backend
-const ALLOWED_PREFIXES = ['auth', 'users', 'roles', 'abilities', 'health'];
+const ALLOWED_PREFIXES = [
+  'auth', 'users', 'roles', 'abilities', 'health',
+  'storage', 'tenants', 'products', 'customers', 'transactions',
+  'analytics', 'reports', 'subscriptions', 'sheets', 'chat', 'payments', 'webhooks',
+];
 
 async function handler(
   request: NextRequest,
@@ -40,8 +44,7 @@ async function handler(
   const url = new URL(request.url);
   const backendUrl = `${env.NEXT_PUBLIC_API_URL}/api/v1/${path.join('/')}${url.search}`;
 
-  // _accessToken is injected server-side in the session callback — not part of the public session type
-  const accessToken = (session as unknown as Record<string, unknown>)._accessToken as string | undefined;
+  const accessToken = session.accessToken;
 
   if (!accessToken) {
     return new Response(

@@ -243,7 +243,7 @@ describe('Auth.js callbacks', () => {
   })
 
   describe('callback session', () => {
-    it('expose session.user et session._accessToken', async () => {
+    it('expose session.user et session.accessToken', async () => {
       let capturedSession: ((...args: unknown[]) => Promise<unknown>) | undefined
 
       vi.doMock('next-auth', () => ({
@@ -274,7 +274,7 @@ describe('Auth.js callbacks', () => {
 
       const result = await capturedSession({ session, token }) as Record<string, unknown>
       expect((result as { user: unknown }).user).toEqual(userPayload)
-      expect((result as Record<string, unknown>)._accessToken).toBe('server-access-token')
+      expect((result as Record<string, unknown>).accessToken).toBe('server-access-token')
     })
 
     it('propage session.error si token.error est défini', async () => {

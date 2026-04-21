@@ -52,6 +52,7 @@
     "@anthropic-ai/sdk": "^0.54.0",
     "bcrypt": "^6.0.0",
     "bullmq": "^5.73.1",
+    "cron": "^4.4.0",
     "googleapis": "^146.0.0",
     "pdfkit": "^0.16.0",
     "helmet": "^8.1.0",

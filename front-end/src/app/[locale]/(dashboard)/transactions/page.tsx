@@ -36,7 +36,7 @@ const columns: ColumnDef<Transaction>[] = [
     accessorKey: 'type',
     header: 'Type',
     cell: ({ row }) => (
-      <Badge variant="outline">{TYPE_LABELS[row.getValue('type')] ?? row.getValue('type')}</Badge>
+      <Badge variant="outline">{TYPE_LABELS[row.getValue('type') as string] ?? row.getValue('type')}</Badge>
     ),
   },
   {

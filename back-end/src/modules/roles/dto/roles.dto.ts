@@ -41,8 +41,8 @@ export const roleResponseSchema = z.object({
       description: z.string().nullable(),
     }),
   ),
-  createdAt: z.date(),
-  updatedAt: z.date(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
 });
 
 export type RoleResponse = z.infer<typeof roleResponseSchema>;

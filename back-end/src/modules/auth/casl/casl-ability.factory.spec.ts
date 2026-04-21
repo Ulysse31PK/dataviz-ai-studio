@@ -10,12 +10,14 @@ const MOCK_USER: JwtPayload = {
   sub: 'user-uuid',
   email: 'user@example.com',
   roles: ['content_editor'],
+  tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
 };
 
 const MOCK_ADMIN: JwtPayload = {
   sub: 'admin-uuid',
   email: 'admin@example.com',
   roles: ['admin', 'content_editor'],
+  tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
 };
 
 describe('CaslAbilityFactory', () => {

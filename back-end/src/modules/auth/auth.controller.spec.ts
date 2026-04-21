@@ -44,6 +44,7 @@ const mockUser: JwtPayload = {
   sub: 'user-uuid-123',
   email: 'user@example.com',
   roles: ['user'],
+  tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
 };
 
 describe('AuthController', () => {
@@ -65,7 +66,7 @@ describe('AuthController', () => {
 
   describe('register()', () => {
     it('should call authService.register with dto and return result', async () => {
-      const dto: RegisterDto = { email: 'test@example.com', password: 'Password1!', name: 'Test' };
+      const dto: RegisterDto = { email: 'test@example.com', password: 'Password1!', name: 'Test', tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' };
       const expected = { message: 'Registration successful' };
       mockAuthService.register.mockResolvedValue(expected);
 

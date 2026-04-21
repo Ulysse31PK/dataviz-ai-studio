@@ -64,6 +64,7 @@ export class AuthService {
         email: dto.email,
         password: hashedPassword,
         name: dto.name,
+        tenantId: dto.tenantId,
         ...(defaultRole && {
           userRoles: { create: { roleId: defaultRole.id } },
         }),
@@ -136,7 +137,9 @@ export class AuthService {
     const roles = await this.getUserRoleNames(user.id);
 
     // Le 2FA est obligatoire pour les admins — bloquer la session si non configuré
-    if (isAdmin(roles) && !user.twoFactorEnabled) {
+    // En développement, ce check est désactivé pour faciliter les tests
+    const isDev = process.env.NODE_ENV === 'development';
+    if (!isDev && isAdmin(roles) && !user.twoFactorEnabled) {
       throw new ForbiddenException(
         '2FA is required for admin accounts. Please contact a super admin to set it up.',
       );

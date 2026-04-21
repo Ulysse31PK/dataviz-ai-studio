@@ -18,6 +18,7 @@ const mockUser: JwtPayload = {
   sub: 'user-uuid',
   email: 'user@example.com',
   roles: ['content_editor'],
+  tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
 };
 
 describe('AbilitiesGuard', () => {

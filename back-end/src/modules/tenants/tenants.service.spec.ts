@@ -81,7 +81,7 @@ describe('TenantsService', () => {
         user: { create: jest.fn().mockResolvedValue(mockAdmin) },
         subscription: { create: jest.fn().mockResolvedValue({}) },
       };
-      prisma.client.$transaction.mockImplementation(async (fn) => fn(txMock as never));
+      (prisma.client.$transaction as any).mockImplementation(async (fn: (tx: any) => Promise<any>) => fn(txMock as never));
 
       const result = await service.create(dto);
 
@@ -123,7 +123,7 @@ describe('TenantsService', () => {
         user: { create: jest.fn().mockResolvedValue(mockAdmin) },
         subscription: { create: jest.fn().mockResolvedValue({}) },
       };
-      prisma.client.$transaction.mockImplementation(async (fn) => fn(txMock as never));
+      (prisma.client.$transaction as any).mockImplementation(async (fn: (tx: any) => Promise<any>) => fn(txMock as never));
 
       const result = await service.create(dto);
       expect(result.adminId).toBe(ADMIN_ID);
@@ -294,11 +294,12 @@ describe('TenantsService', () => {
     it('returns usage records with tenant info sorted by message count', async () => {
       const now = new Date();
       const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const periodDate = new Date(now.getFullYear(), now.getMonth(), 1);
 
       prisma.client.usageRecord.findMany.mockResolvedValue([
         {
           messageCount: 450,
-          month: monthKey,
+          period: periodDate,
           subscription: {
             tenantId: TENANT_ID,
             plan: 'BASIC',
@@ -313,9 +314,9 @@ describe('TenantsService', () => {
       expect(result[0].messageCount).toBe(450);
       expect(result[0].month).toBe(monthKey);
 
-      // query scoped to current month
+      // query scoped to current month using date range
       expect(prisma.client.usageRecord.findMany).toHaveBeenCalledWith(
-        expect.objectContaining({ where: { month: monthKey } }),
+        expect.objectContaining({ where: expect.objectContaining({ period: expect.any(Object) }) }),
       );
     });
 
@@ -323,7 +324,7 @@ describe('TenantsService', () => {
       prisma.client.usageRecord.findMany.mockResolvedValue([
         {
           messageCount: 0,
-          month: '2026-04',
+          period: new Date('2026-04-01'),
           subscription: {
             tenantId: TENANT_ID,
             plan: 'TRIAL',

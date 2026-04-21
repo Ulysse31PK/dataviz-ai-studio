@@ -19,6 +19,13 @@ const mockAbility = {
   updatedAt: new Date('2024-01-01'),
 };
 
+// The service maps Date fields to ISO strings before returning
+const mockAbilityResponse = {
+  ...mockAbility,
+  createdAt: mockAbility.createdAt.toISOString(),
+  updatedAt: mockAbility.updatedAt.toISOString(),
+};
+
 describe('AbilitiesService', () => {
   let service: AbilitiesService;
   let prisma: DeepMockProxy<PrismaService>;
@@ -59,8 +66,8 @@ describe('AbilitiesService', () => {
 
       expect(cache.get).toHaveBeenCalledWith(CACHE_KEYS.abilities());
       expect(prisma.client.ability.findMany).toHaveBeenCalled();
-      expect(cache.set).toHaveBeenCalledWith(CACHE_KEYS.abilities(), [mockAbility], 600);
-      expect(result).toEqual([mockAbility]);
+      expect(cache.set).toHaveBeenCalledWith(CACHE_KEYS.abilities(), [mockAbilityResponse], 600);
+      expect(result).toEqual([mockAbilityResponse]);
     });
 
     it('should return empty array from DB when no abilities exist', async () => {
@@ -102,7 +109,7 @@ describe('AbilitiesService', () => {
 
       expect(prisma.client.ability.create).toHaveBeenCalled();
       expect(cache.del).toHaveBeenCalledWith(CACHE_KEYS.abilities());
-      expect(result).toEqual(mockAbility);
+      expect(result).toEqual(mockAbilityResponse);
     });
 
     it('should not call create when ability already exists', async () => {
@@ -167,7 +174,7 @@ describe('AbilitiesService', () => {
 
       const result = await service.findOneOrFail(mockAbility.id);
 
-      expect(result).toEqual(mockAbility);
+      expect(result).toEqual(mockAbilityResponse);
     });
 
     it('should throw NotFoundException when ability not found', async () => {

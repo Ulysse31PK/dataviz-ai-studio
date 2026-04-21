@@ -88,15 +88,15 @@ describe('queryTransactionsTool', () => {
     expect(firstArg.customerId).toBe('cust-1');
   });
 
-  it('converts from/to strings to Date objects', async () => {
+  it('passes from/to strings directly to the filter', async () => {
     await queryTransactionsTool.handler(
       { from: '2026-04-01', to: '2026-04-30', limit: 10 },
       mockContext,
     );
 
     const firstArg = (mockContext.services.transactions.findAll as jest.Mock).mock.calls[0][0];
-    expect(firstArg.from).toBeInstanceOf(Date);
-    expect(firstArg.to).toBeInstanceOf(Date);
+    expect(firstArg.from).toBe('2026-04-01');
+    expect(firstArg.to).toBe('2026-04-30');
   });
 
   it('returns null for customer when transaction has no customer', async () => {

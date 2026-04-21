@@ -5,7 +5,7 @@ import { prisma } from './prisma-client';
 const BCRYPT_SALT_ROUNDS = 12;
 
 /** Crée le super admin initial si absent. */
-export async function seedUsers(): Promise<void> {
+export async function seedUsers(defaultTenantId: string): Promise<void> {
   console.log('  Seeding users...');
 
   const email = process.env.SEED_ADMIN_EMAIL ?? 'admin@example.com';
@@ -34,6 +34,7 @@ export async function seedUsers(): Promise<void> {
 
   const user = await prisma.user.create({
     data: {
+      tenantId: defaultTenantId,
       name,
       email,
       password: hashedPassword,

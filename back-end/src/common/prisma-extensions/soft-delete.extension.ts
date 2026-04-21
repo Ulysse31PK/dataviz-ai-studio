@@ -1,15 +1,14 @@
 import { Prisma } from '@prism';
 
-const MODELS_WITHOUT_SOFT_DELETE = new Set([
-  // Modèles RBAC dynamiques — pas de champ deletedAt
-  'Role',
-  'Ability',
-  'RoleAbility',
-  'UserRole',
+/** Whitelist: only these models have a `deletedAt` field. All others skip soft-delete. */
+const MODELS_WITH_SOFT_DELETE = new Set([
+  'User',
+  'Tenant',
+  'Product',
 ]);
 
 function hasSoftDelete(model: string): boolean {
-  return !MODELS_WITHOUT_SOFT_DELETE.has(model);
+  return MODELS_WITH_SOFT_DELETE.has(model);
 }
 
 export const softDeleteExtension = Prisma.defineExtension({

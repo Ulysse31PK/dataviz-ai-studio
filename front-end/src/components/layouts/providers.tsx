@@ -46,14 +46,15 @@ export function Providers({ children }: ProvidersProps) {
   // Quand un onglet reçoit un 401 et appelle signOut(), il broadcast 'logout'
   // via authBroadcastChannel. Les autres onglets l'écoutent ici et signOut immédiatement.
   useEffect(() => {
-    if (!authBroadcastChannel) return;
+    const channel = authBroadcastChannel;
+    if (!channel) return;
     const handler = (event: MessageEvent) => {
       if (event.data?.type === 'logout') {
         signOut({ redirect: true, callbackUrl: '/login' });
       }
     };
-    authBroadcastChannel.addEventListener('message', handler);
-    return () => authBroadcastChannel.removeEventListener('message', handler);
+    channel.addEventListener('message', handler);
+    return () => channel.removeEventListener('message', handler);
   }, []);
 
   return (

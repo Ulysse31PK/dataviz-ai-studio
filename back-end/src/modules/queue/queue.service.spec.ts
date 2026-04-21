@@ -19,7 +19,7 @@ jest.mock('@common/middleware/correlation-id.middleware', () => ({
 
 import { requestStore } from '@common/middleware/correlation-id.middleware';
 
-const mockRequestStore = requestStore as { getStore: jest.Mock };
+const mockRequestStore = requestStore as unknown as { getStore: jest.Mock };
 
 describe('QueueService', () => {
   let service: QueueService;

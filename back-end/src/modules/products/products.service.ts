@@ -5,7 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { Decimal } from '@prism/runtime/library';
+import { Decimal } from '@prisma/client/runtime/client';
 import { CreateProductDto, ProductFilterDto, UpdateProductDto } from './dto/product.dto';
 
 @Injectable()

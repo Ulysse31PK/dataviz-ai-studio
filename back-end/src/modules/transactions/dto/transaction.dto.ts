@@ -12,7 +12,7 @@ const CreateTransactionSchema = z.object({
   customerId: z.string().optional(),
   items: z.array(TransactionItemSchema).min(1),
   paymentMethod: z.string().max(50).optional(),
-  occurredAt: z.coerce.date().optional(),
+  occurredAt: z.string().datetime({ offset: true }).optional(),
   conversationId: z.string().optional(),
 });
 
@@ -20,8 +20,8 @@ const TransactionFilterSchema = z.object({
   type: z.enum(['SALE', 'PURCHASE', 'REFUND']).optional(),
   status: z.enum(['DRAFT', 'CONFIRMED', 'CANCELLED']).optional(),
   customerId: z.string().optional(),
-  from: z.coerce.date().optional(),
-  to: z.coerce.date().optional(),
+  from: z.string().datetime({ offset: true }).optional(),
+  to: z.string().datetime({ offset: true }).optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });

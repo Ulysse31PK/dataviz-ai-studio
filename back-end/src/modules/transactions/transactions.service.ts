@@ -6,7 +6,7 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { Decimal } from '@prism/runtime/library';
+import { Decimal } from '@prisma/client/runtime/client';
 import { CreateTransactionDto, TransactionFilterDto } from './dto/transaction.dto';
 
 interface CreateOpts {
@@ -72,7 +72,7 @@ export class TransactionsService {
           customerId: dto.customerId,
           totalAmount,
           paymentMethod: dto.paymentMethod,
-          occurredAt: dto.occurredAt ?? new Date(),
+          occurredAt: dto.occurredAt ? new Date(dto.occurredAt) : new Date(),
           createdBy: user.sub,
           createdByAgent: opts.fromAgent ?? false,
           conversationId: opts.conversationId ?? dto.conversationId,
@@ -115,8 +115,8 @@ export class TransactionsService {
     if (filter.customerId) where.customerId = filter.customerId;
     if (filter.from || filter.to) {
       where.occurredAt = {
-        ...(filter.from && { gte: filter.from }),
-        ...(filter.to && { lte: filter.to }),
+        ...(filter.from && { gte: new Date(filter.from) }),
+        ...(filter.to && { lte: new Date(filter.to) }),
       };
     }
 

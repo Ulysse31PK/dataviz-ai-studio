@@ -73,6 +73,7 @@ describe('AuthService', () => {
       email: 'test@example.com',
       password: 'password123',
       name: 'Test User',
+      tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
     };
 
     it('should register a new user and return success message', async () => {
